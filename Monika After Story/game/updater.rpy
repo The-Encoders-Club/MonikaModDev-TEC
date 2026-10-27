@@ -700,7 +700,9 @@ init python in mas_updater:
         game_update = os.path.normcase(renpy.config.basedir + "/game/update")
         ddlc_update = os.path.normcase(renpy.config.basedir + "/update")
         base_update = os.path.normcase(renpy.config.basedir)
-        if os.access(game_update, os.F_OK):
+        if renpy.android:
+            can_update = True
+        elif os.access(game_update, os.F_OK):
             try:
                 if os.access(ddlc_update, os.F_OK):
                     shutil.rmtree(ddlc_update)
@@ -942,6 +944,11 @@ label update_now:
 #        "hold up"
 
         if updater_selection > 0:
+            if renpy.android:
+                $ persistent._update_last_checked[update_link] = time.time()
+                $ renpy.run(OpenURL("https://github.com/The-Encoders-Club/MonikaModDev-TEC/releases/latest"))
+                return updater_selection
+
             # user wishes to update
             $ persistent.closed_self = True # we take updates as self closed
             $ persistent._mas_just_updated = True #set the just updated flag
