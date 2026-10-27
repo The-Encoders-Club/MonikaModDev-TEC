@@ -218,6 +218,10 @@ translate spanish strings:
     old "I can't wait to watch anime with you!~"
     new "¡No puedo esperar para ver anime contigo!~"
 
+    # game/zz_windowutils.rpy:519
+    old "Reply|Write your reply..."
+    new "Responder|Escribe tu respuesta..."
+
 init 999 python:
 
     # Save original English quips for dynamic change support

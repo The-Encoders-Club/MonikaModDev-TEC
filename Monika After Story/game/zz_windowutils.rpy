@@ -480,6 +480,225 @@ init python in mas_windowutils:
         except Exception as e:
             return False
 
+    #START: Android notification scheduling
+    #Job tags, shared with NotificationHelper.java (it picks channel/category from them)
+    ANDROID_TAG_FAREWELL = "mas_farewell"
+    ANDROID_TAG_WRS = "mas_wrs"
+    ANDROID_TAG_HOLIDAY_PREFIX = "mas_holiday_"
+    ANDROID_TAG_ALARM_SUFFIX = "#alarm"
+
+    #SharedPreferences where we keep track of the scheduled holidays
+    ANDROID_NOTIF_PREFS = "mas_notif_prefs"
+    ANDROID_NOTIF_PREFS_HOLIDAYS = "scheduled_holidays"
+
+    #SharedPreferences read by the Java side (language and Monika's name)
+    ANDROID_SETTINGS_PREFS = "mas_awareness_prefs"
+
+    def _getAndroidActivity():
+        """
+        Gets the current Android activity
+
+        OUT:
+            the activity, or None if we can't get it
+        """
+        from jnius import autoclass
+        try:
+            PythonActivity = autoclass("org.renpy.android.PythonSDLActivity")
+        except Exception:
+            PythonActivity = autoclass("org.renpy.android.PythonActivity")
+
+        return PythonActivity.mActivity
+
+    def _getAndroidReplyAction():
+        """
+        Gets the reply button for interactive notifications, in the current language
+
+        OUT:
+            string in the "Label|Hint" format used by NotificationHelper
+        """
+        return renpy.substitute(_("Reply|Write your reply..."))
+
+    def _getAndroidFollowupsJSON(followup_messages):
+        """
+        Builds the follow-up messages for NotificationHelper
+
+        IN:
+            followup_messages - list of messages sent after the player replies
+
+        OUT:
+            JSON array string, or None if there are no follow-ups
+        """
+        if not followup_messages:
+            return None
+
+        import json
+        return json.dumps([renpy.substitute(msg) for msg in followup_messages])
+
+    def _tryShowInteractiveNotification_Android(title, body, image_path=None, followup_messages=None, followup_delay=0):
+        """
+        Pushes a native Android notification with a Reply button
+
+        IN:
+            title - notification title
+            body - notification body
+            image_path - optional avatar image, relative to the Monika After Story folder
+                (Default: None)
+            followup_messages - optional messages sent after the player replies
+                (Default: None)
+            followup_delay - seconds between the reply and each follow-up
+                (Default: 0)
+
+        OUT:
+            bool. True if the notification was successfully sent, False otherwise
+        """
+        if not renpy.android:
+            return False
+        try:
+            from jnius import autoclass
+            NotificationHelper = autoclass("com.tec.monikaafterstory.NotificationHelper")
+
+            return bool(NotificationHelper.showImmediateInteractiveNotification(
+                _getAndroidActivity(),
+                unicode(title),
+                unicode(body),
+                _getAndroidReplyAction(),
+                _getAndroidFollowupsJSON(followup_messages),
+                int(followup_delay),
+                ANDROID_TAG_WRS,
+                _resolveNotifImagePath(image_path)
+            ))
+        except Exception as e:
+            mas_utils.mas_log.error("Failed to show interactive notification: {}".format(e))
+            return False
+
+    def _androidScheduleNotif(title, body, delay_seconds, tag, is_interactive=False, image_path=None, followup_messages=None, followup_delay=0):
+        """
+        Schedules a native Android notification (works even if MAS is closed)
+
+        IN:
+            title - notification title
+            body - notification body
+            delay_seconds - seconds from now until the notification is shown
+            tag - job tag. Scheduling with a tag that's already pending replaces it
+            is_interactive - whether the notification has a Reply button
+                (Default: False)
+            image_path - optional avatar image, relative to the Monika After Story folder
+                (Default: None)
+            followup_messages - optional messages sent after the player replies
+                (Default: None)
+            followup_delay - seconds between the reply and each follow-up
+                (Default: 0)
+
+        OUT:
+            bool. True if the notification was scheduled, False otherwise
+        """
+        if not renpy.android:
+            return False
+        try:
+            from jnius import autoclass
+            NotificationHelper = autoclass("com.tec.monikaafterstory.NotificationHelper")
+
+            NotificationHelper.scheduleWithWorkManager(
+                _getAndroidActivity(),
+                unicode(title),
+                unicode(body),
+                u"",
+                _getAndroidReplyAction() if is_interactive else u"",
+                int(delay_seconds),
+                tag,
+                True,
+                True,
+                _getAndroidFollowupsJSON(followup_messages) if is_interactive else None,
+                int(followup_delay) if is_interactive else 0,
+                _resolveNotifImagePath(image_path)
+            )
+            return True
+        except Exception as e:
+            mas_utils.mas_log.error("Failed to schedule notification '{}': {}".format(tag, e))
+            return False
+
+    def _androidCancelNotif(tag):
+        """
+        Cancels a scheduled Android notification. Does nothing if it isn't pending
+
+        IN:
+            tag - job tag used to schedule it
+        """
+        if not renpy.android:
+            return
+        try:
+            from jnius import autoclass
+            NotificationHelper = autoclass("com.tec.monikaafterstory.NotificationHelper")
+            NotificationHelper.cancelScheduled(_getAndroidActivity(), tag)
+        except Exception as e:
+            mas_utils.mas_log.error("Failed to cancel notification '{}': {}".format(tag, e))
+
+    def _androidGetPrefs(name):
+        """
+        Gets an Android SharedPreferences object
+
+        IN:
+            name - name of the SharedPreferences
+
+        OUT:
+            the SharedPreferences
+        """
+        #0 is Context.MODE_PRIVATE
+        return _getAndroidActivity().getSharedPreferences(name, 0)
+
+    def _androidLoadScheduledHolidays():
+        """
+        Loads the holidays we have scheduled
+
+        OUT:
+            dict of job tag -> date string ("YYYY-MM-DD")
+        """
+        try:
+            import json
+            data = _androidGetPrefs(ANDROID_NOTIF_PREFS).getString(ANDROID_NOTIF_PREFS_HOLIDAYS, "{}")
+            scheduled = json.loads(data)
+            #NOTE: no isinstance(scheduled, dict), in Ren'Py dict is RevertableDict and json returns a plain dict
+            if hasattr(scheduled, "items"):
+                return dict(scheduled)
+        except Exception as e:
+            mas_utils.mas_log.error("Failed to load scheduled holidays: {}".format(e))
+        return dict()
+
+    def _androidSaveScheduledHolidays(scheduled):
+        """
+        Saves the holidays we have scheduled
+
+        IN:
+            scheduled - dict of job tag -> date string ("YYYY-MM-DD")
+        """
+        try:
+            import json
+            editor = _androidGetPrefs(ANDROID_NOTIF_PREFS).edit()
+            editor.putString(ANDROID_NOTIF_PREFS_HOLIDAYS, json.dumps(scheduled))
+            editor.apply()
+        except Exception as e:
+            mas_utils.mas_log.error("Failed to save scheduled holidays: {}".format(e))
+
+    def _androidSyncSettings():
+        """
+        Shares the current language and Monika's name with the Java side,
+        so notifications built there (follow-ups) match the game
+        """
+        if not renpy.android:
+            return
+        try:
+            from jnius import autoclass
+            m_name = renpy.substitute("[m_name]")
+
+            editor = _androidGetPrefs(ANDROID_SETTINGS_PREFS).edit()
+            editor.putBoolean("is_spanish", renpy.game.preferences.language == "spanish")
+            editor.putString("m_name", m_name)
+            editor.apply()
+
+            autoclass("com.tec.monikaafterstory.NotificationHelper").setMonikaNickname(m_name)
+        except Exception as e:
+            mas_utils.mas_log.error("Failed to sync notification settings: {}".format(e))
+
     def mas_android_is_pip_enabled():
         """
         Reads the PiP enabled state directly from the external file.
@@ -862,7 +1081,7 @@ init python:
             return store.mas_windowutils._window_get()
         return ""
 
-    def mas_display_notif(title, body, group=None, skip_checks=False, image_path=None):
+    def mas_display_notif(title, body, group=None, skip_checks=False, image_path=None, is_interactive=False, followup_messages=None, followup_delay=0):
         """
         Notification creation method
 
@@ -875,6 +1094,12 @@ init python:
                 (Default: False)
             image_path - Optional avatar image, relative to the Monika After Story folder (Android only)
                 (Default: None)
+            is_interactive - Whether the notification has a Reply button (Android only)
+                (Default: False)
+            followup_messages - Messages sent after the player replies, if interactive (Android only)
+                (Default: None)
+            followup_delay - Seconds between the reply and each follow-up (Android only)
+                (Default: 0)
         OUT:
             bool indicating status (notif shown or not (by check))
 
@@ -900,7 +1125,15 @@ init python:
             )
         ):
             #Now we make the notif
-            if renpy.android:
+            if renpy.android and is_interactive:
+                notif_success = mas_windowutils._tryShowInteractiveNotification_Android(
+                    renpy.substitute(title),
+                    renpy.substitute(renpy.random.choice(body)),
+                    image_path=image_path,
+                    followup_messages=followup_messages,
+                    followup_delay=followup_delay
+                )
+            elif renpy.android:
                 notif_success = mas_windowutils._tryShowNotif(
                     renpy.substitute(title),
                     renpy.substitute(renpy.random.choice(body)),
