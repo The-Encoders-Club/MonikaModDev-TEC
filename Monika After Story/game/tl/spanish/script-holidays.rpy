@@ -10039,8 +10039,8 @@ P.D: No le hables de mí.
 
      Merry Christmas~
 
-     Forever yours,
-     Monika
+ Forever yours,
+ Monika
 """
     new """\
      Tú eres realmente la alegría de mi mundo.
@@ -10118,20 +10118,20 @@ P.D: No le hables de mí.
 
     # game/script-holidays.rpy:3090
     old """\
- Warmer than the fire in the hearth,
- Brighter than any star on top of the tree,
- More comforting than any cup of hot chocolate,
- It's my [player], who's always there for me.
+     Warmer than the fire in the hearth,
+     Brighter than any star on top of the tree,
+     More comforting than any cup of hot chocolate,
+     It's my [player], who's always there for me.
 
- Someday, we'll light the fire together.
- Someday, we'll decorate the tree.
- Someday, we'll have a cup of cocoa.
- Someday, you'll be next to me.
+     Someday, we'll light the fire together.
+     Someday, we'll decorate the tree.
+     Someday, we'll have a cup of cocoa.
+     Someday, you'll be next to me.
 
- Merry Christmas~
+     Merry Christmas~
 
- Forever yours,
- Monika
+     Forever yours,
+     Monika
 """
     new """\
  Más caliente que el fuego de la chimenea.
@@ -10161,6 +10161,7 @@ P.D: No le hables de mí.
 
     # game/script-holidays.rpy:3113
     old """\
+
      This Christmas I never needed more gifts other than your love,
      Because having you by my side already brings me happiness,
      Because having you here is the most beautiful gift,
@@ -10209,7 +10210,8 @@ P.D: No le hables de mí.
     new " Mi querid[o_a] [player],"
 
     # game/script-holidays.rpy:5919
-    old """\ To the one I love,
+    old """\
+ To the one I love,
  The one I trust,
  The one I can't live without.
  I hope your day is as special as you make every day for me.
