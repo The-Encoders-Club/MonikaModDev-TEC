@@ -182,6 +182,17 @@ label splashscreen:
 
     scene white
 
+    if persistent.autoload and not _restart:
+        python:
+            basedir = config.basedir.replace("\\", "/")
+            try:
+                with open(basedir + "/game/masrun", "w") as versfile:
+                    versfile.write(config.name + "|" + config.version + "\n")
+            except Exception:
+                if not renpy.android:
+                    raise
+        jump autoload
+
     #If this is the first time the game has been run, show a disclaimer
     if persistent.first_run:
         $ quick_menu = False
@@ -215,8 +226,12 @@ label splashscreen:
         basedir = config.basedir.replace("\\", "/")
 
         # dump verseion to a firstrun-style file
-        with open(basedir + "/game/masrun", "w") as versfile:
-            versfile.write(config.name + "|" + config.version + "\n")
+        try:
+            with open(basedir + "/game/masrun", "w") as versfile:
+                versfile.write(config.name + "|" + config.version + "\n")
+        except Exception:
+            if not renpy.android:
+                raise
 
 
     #Check for game updates before loading the game or the splash screen
@@ -243,6 +258,7 @@ label splashscreen:
     #You can use random splash messages, as well. By default, they are only shown during certain acts.
     if renpy.random.randint(0, 3) == 0:
         $ splash_message = renpy.random.choice(splash_messages)
+    $ splash_message = __(splash_message)
     show splash_warning "[splash_message]" with Dissolve(0.5, alpha=True)
     pause 2.0
     hide splash_warning with Dissolve(0.5, alpha=True)

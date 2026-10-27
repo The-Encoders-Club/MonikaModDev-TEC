@@ -860,13 +860,14 @@ screen fake_main_menu():
         if store.mas_submod_utils.submod_map:
             textbutton _("Submods")
 
-        textbutton _("Hotkeys")
+        if not renpy.android:
+            textbutton _("Hotkeys")
 
         if renpy.variant("pc"):
 
             textbutton _("Help")
 
-            textbutton _("Quit")
+        textbutton _("Quit")
 
     if gui.show_name:
 
@@ -928,7 +929,8 @@ screen navigation():
         if store.mas_api_keys.has_features():
             textbutton _("API Keys") action [ShowMenu("mas_apikeys"), SensitiveIf(renpy.get_screen("mas_apikeys") == None)]
 
-        textbutton _("Hotkeys") action [ShowMenu("hot_keys"), SensitiveIf(renpy.get_screen("hot_keys") == None)]
+        if not renpy.android:
+            textbutton _("Hotkeys") action [ShowMenu("hot_keys"), SensitiveIf(renpy.get_screen("hot_keys") == None)]
 
         #textbutton _("About") action ShowMenu("about")
 
@@ -937,11 +939,11 @@ screen navigation():
             ## Help isn't necessary or relevant to mobile devices.
             textbutton _("Help") action Help("game/tl/" + _preferences.language + "/README.html" if (_preferences.language and renpy.loadable("tl/" + _preferences.language + "/README.html")) else "README.html")
 
-            ## The quit button is banned on iOS and unnecessary on Android.
-            #If we're on the main menu, we don't want to confirm quit as Monika isn't back yet
-            textbutton _("Quit") action Quit(confirm=(None if main_menu else _confirm_quit))
+        ## The quit button is banned on iOS but enabled on Android and PC.
+        #If we're on the main menu, we don't want to confirm quit as Monika isn't back yet
+        textbutton _("Quit") action Quit(confirm=(None if main_menu else _confirm_quit))
 
-        if not main_menu:
+        if not main_menu or renpy.get_screen("main_menu") is None:
             textbutton _("Return") action Return()
 
 style navigation_button is gui_button:
@@ -1441,13 +1443,13 @@ screen preferences():
             hbox:
                 box_wrap True
 
-                if renpy.variant("pc"):
+#               if renpy.variant("pc"):
 
-                    vbox:
-                        style_prefix "generic_fancy_check"
-                        label _("Display")
-                        textbutton _("Window") action Preference("display", "window")
-                        textbutton _("Fullscreen") action Preference("display", "fullscreen")
+                vbox:
+                    style_prefix "generic_fancy_check"
+                    label _("Display")
+                    textbutton _("Window") action Preference("display", "window")
+                    textbutton _("Fullscreen") action Preference("display", "fullscreen")
 
 #                vbox:
 #                    style_prefix "check"
@@ -1461,10 +1463,11 @@ screen preferences():
                     style_prefix "generic_fancy_check"
                     label _("Graphics")
 
-                    # this is a normal button
-                    textbutton _("Change Renderer"):
-                        style "check_button"
-                        action Function(renpy.call_in_new_context, "mas_gmenu_start")
+                    if not renpy.android:
+                        # this is a normal button
+                        textbutton _("Change Renderer"):
+                            style "check_button"
+                            action Function(renpy.call_in_new_context, "mas_gmenu_start")
 
                     textbutton _("Disable Animation") action ToggleField(persistent, "_mas_disable_animations")
 
@@ -1480,7 +1483,7 @@ screen preferences():
                 vbox:
                     style_prefix "generic_fancy_check"
                     label _("Gameplay")
-                    if not main_menu:
+                    if not main_menu and not renpy.android:
                         if persistent._mas_unstable_mode:
                             if store.mas_utils.is_ver_stable(config.version):
                                 textbutton _("Unstable"):
