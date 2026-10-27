@@ -9,7 +9,7 @@
     "update_always": true, 
     "source": false, 
     "icon_name": "MAS", 
-    "version": "0.12.19", 
+    "version": "0.12.20", 
     "update_keystores": true, 
     "update_icons": true, 
     "numeric_version": 1, 
