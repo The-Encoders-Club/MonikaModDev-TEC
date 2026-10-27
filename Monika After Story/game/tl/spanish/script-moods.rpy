@@ -1282,7 +1282,7 @@ translate spanish mas_mood_lazy_e29b6b96:
 translate spanish mas_mood_lazy_ef39994e:
 
     # m 3hksdlb "[line]"
-    m 3hksdlb "[line]"
+    m 3hksdlb "[line!t]"
 
 # game/script-moods.rpy:534
 translate spanish mas_mood_lazy_dc0021d8:

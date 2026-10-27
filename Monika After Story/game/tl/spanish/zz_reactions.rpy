@@ -292,7 +292,7 @@ translate spanish mas_reaction_gifts_generic_f35f0a51:
 translate spanish mas_reaction_gifts_generic_8a256633:
 
     # m 1hub "Thanks for being so thoughtful, [player]!"
-    m 1hub "¡Gracias por ser tan considerado, [player]!"
+    m 1hub "¡Gracias por ser tan considerad[o_a], [player]!"
 
 # game/zz_reactions.rpy:1085
 translate spanish mas_reaction_gift_test1_0e361333:
@@ -346,13 +346,13 @@ translate spanish mas_reaction_gift_generic_sprite_json_0aeb08fa:
 translate spanish mas_reaction_gift_generic_sprite_json_83b49ce5:
 
     # m 3hub "I can't wait to try [item_ref] on!"
-    m 3hub "¡No puedo esperar para probarme [item_ref]!"
+    m 3hub "¡No puedo esperar para probármel[mas_es_gift.ending]!"
 
 # game/zz_reactions.rpy:1160
 translate spanish mas_reaction_gift_generic_clothes_json_9b7667f3:
 
     # m 2suo "Oh! {w=0.3}A costume!"
-    m 2suo "¡Oh! {w=0.3}¡Un disfraz!"
+    m 2suo "¡Oh! {w=0.3}¡Un cosplay!"
 
 # game/zz_reactions.rpy:1161
 translate spanish mas_reaction_gift_generic_clothes_json_83022dc6:
@@ -382,7 +382,7 @@ translate spanish mas_reaction_gift_generic_clothes_json_c3d263b2:
 translate spanish mas_reaction_gift_generic_clothes_json_dccef013:
 
     # m 1hub "Thank you, [player]!{w=0.5} I'm going to try it on right now!"
-    m 1hub "¡Gracias, [player]! {w=0.5}¡Me lo probaré ahora mismo!"
+    m 1hub "¡Gracias, [player]! {w=0.5}¡Me la probaré ahora mismo!"
 
 # game/zz_reactions.rpy:1182
 translate spanish mas_reaction_gift_generic_clothes_json_52925ef2:
@@ -430,7 +430,7 @@ translate spanish mas_reaction_gift_hairclip_b4190bd6:
 translate spanish mas_reaction_gift_hairclip_2d6772d2:
 
     # m 1hub "It's so [desc]! I love it [player], thanks!"
-    m 1hub "¡Es tan [desc]! Me encanta, [player], ¡gracias!"
+    m 1hub "¡Es tan [mas_es_gift.hairclip_desc]! Me encanta, [player], ¡gracias!"
 
 # game/zz_reactions.rpy:1261
 translate spanish mas_reaction_gift_hairclip_0002bb7e:
@@ -640,7 +640,7 @@ translate spanish mas_reaction_hotchocolate_e9b03c56:
 translate spanish mas_reaction_hotchocolate_ccb2359b:
 
     # m 2rksdla "...Especially on [those] cold, winter nights."
-    m 2rksdla "... Especialmente en [those] frías noches de invierno."
+    m 2rksdla "... Especialmente en [those!t] frías noches de invierno."
 
 # game/zz_reactions.rpy:1393
 translate spanish mas_reaction_hotchocolate_878188d2:
@@ -1744,7 +1744,7 @@ translate spanish mas_reaction_new_ribbon_8a38001d:
 translate spanish mas_reaction_new_ribbon_34c70872:
 
     # m 3hua "You're always so thoughtful~"
-    m 3hua "Siempre eres tan considerado~"
+    m 3hua "Siempre eres tan considerad[o_a]~"
 
 # game/zz_reactions.rpy:2291
 translate spanish mas_reaction_new_ribbon_a7bea753:
@@ -2506,7 +2506,7 @@ translate spanish mas_reaction_gift_clothes_finale_jacket_brown_d8b27586:
 translate spanish mas_reaction_gift_clothes_finale_jacket_brown_7ea0cc32:
 
     # m 3tku "Well... I can't really expect you to be objective about that question, can I?"
-    m 3tku "Bueno... no puedo esperar que seas objetivo con esa pregunta, ¿verdad?"
+    m 3tku "Bueno... no puedo esperar que seas objetiv[o_a] con esa pregunta, ¿verdad?"
 
 # game/zz_reactions.rpy:2708
 translate spanish mas_reaction_gift_clothes_finale_jacket_brown_3aa0a1ce:
@@ -2536,7 +2536,7 @@ translate spanish mas_reaction_gift_clothes_orcaramelo_sweater_shoulderless_274e
 translate spanish mas_reaction_gift_clothes_orcaramelo_sweater_shoulderless_2c875104:
 
     # m 2eka "You're so thoughtful [player], giving this to me on such a cold winter day..."
-    m 2eka "Eres muy considerado, [player], al regalarme esto en un día de invierno tan frío..."
+    m 2eka "Eres muy considerad[o_a], [player], al regalarme esto en un día de invierno tan frío..."
 
 # game/zz_reactions.rpy:2729
 translate spanish mas_reaction_gift_clothes_orcaramelo_sweater_shoulderless_fa1000e4:
@@ -2848,7 +2848,7 @@ translate spanish mas_reaction_gift_clothes_hatana_tracen_uniform_675d83db:
 translate spanish mas_reaction_gift_clothes_hatana_tracen_uniform_bf5fd7fa:
 
     # extend 3tua "I've never tried coding something like this, but I might have an idea for this costume."
-    extend 3tua "nunca he intentado programar algo así, pero quizás tenga una idea para este disfraz."
+    extend 3tua "nunca he intentado programar algo así, pero quizás tenga una idea para este cosplay."
 
 translate spanish strings:
 
@@ -2858,19 +2858,19 @@ translate spanish strings:
 
     # game/zz_reactions.rpy:1130
     old "[its] amazing!"
-    new "¡es increíble!"
+    new "¡qué increíble detalle!"
 
     # game/zz_reactions.rpy:1131
     old "I just love [item_ref]!"
-    new "¡me encanta [item_ref]!"
+    new "¡me encanta[item_ref]!"
 
     # game/zz_reactions.rpy:1132
     old "[its] wonderful!"
-    new "¡Qué maravilloso!"
+    new "¡qué maravilla!"
 
     # game/zz_reactions.rpy:1138
     old "them"
-    new "ellos"
+    new "n"
 
     # game/zz_reactions.rpy:1139
     old "they're"
@@ -2886,7 +2886,7 @@ translate spanish strings:
 
     # game/zz_reactions.rpy:1169
     old "I think it's really cute, [player]!"
-    new "¡Creo que es muy lindo, [player]!"
+    new "¡Creo que es muy linda, [player]!"
 
     # game/zz_reactions.rpy:1170
     old "I think it's amazing, [player]!"
@@ -2898,15 +2898,15 @@ translate spanish strings:
 
     # game/zz_reactions.rpy:1172
     old "I think it's wonderful, [player]!"
-    new "¡Creo que es maravilloso, [player]!"
+    new "¡Creo que es maravillosa, [player]!"
 
     # game/zz_reactions.rpy:1387
     old "these"
-    new "éstos"
+    new "estas"
 
     # game/zz_reactions.rpy:1392
     old "those"
-    new "éstos"
+    new "esas"
 
     # game/zz_reactions.rpy:1915
     old "black"
@@ -3147,3 +3147,21 @@ init 10 python:
 
         mas_filereacts._core_delete = _spanish_core_delete
 
+# Spanish agreement for the gift dialogue
+init 5 python:
+
+    class MASSpanishGiftWords(object):
+
+        @property
+        def ending(self):
+            """Ending of "probármel-": o, a, os, as"""
+            desc = renpy.substitute(store.spr_obj.dlg_desc).lower()
+            gender = "a" if desc.startswith("esta") else "o"
+            return gender + ("s" if store.spr_obj.dlg_plur else "")
+
+        @property
+        def hairclip_desc(self):
+            """Hairclip adjective, feminine in Spanish"""
+            return {"cute": "linda", "spooky": "tenebrosa"}.get(store.desc, store.desc)
+
+    mas_es_gift = MASSpanishGiftWords()

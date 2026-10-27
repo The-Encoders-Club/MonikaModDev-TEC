@@ -250,7 +250,7 @@ translate spanish greeting_o31_marisa_5888983a:
 translate spanish greeting_o31_marisa_f8b94aaa:
 
     # m 1eua "It took me quite a while to make this costume, you know."
-    m 1eua "Me llevó bastante tiempo hacer este disfraz, ¿sabes?"
+    m 1eua "Me llevó bastante tiempo hacer este cosplay, ¿sabes?"
 
 # game/script-holidays.rpy:915
 translate spanish greeting_o31_marisa_39161cae:
@@ -292,7 +292,7 @@ translate spanish greeting_o31_marisa_b268f438:
 translate spanish greeting_o31_marisa_4ba01506:
 
     # m 3tub "Besides my costume of course~"
-    m 3tub "Aparte de mi disfraz, por supuesto~"
+    m 3tub "Aparte de mi cosplay, por supuesto~"
 
 # game/script-holidays.rpy:922
 translate spanish greeting_o31_marisa_57dacab2:
@@ -322,7 +322,7 @@ translate spanish greeting_o31_rin_5222baa1:
 translate spanish greeting_o31_rin_44c57143:
 
     # m "Why does this costume have to be so complicated...?"
-    m "¿Por qué este disfraz tiene que ser tan complicado...?"
+    m "¿Por qué este cosplay tiene que ser tan complicado...?"
 
 # game/script-holidays.rpy:958
 translate spanish greeting_o31_rin_6b2b6faf:
@@ -358,7 +358,7 @@ translate spanish greeting_o31_rin_04cdda54:
 translate spanish greeting_o31_rin_35454a62:
 
     # m 3hub "Do you like my costume?"
-    m 3hub "¿Te gusta mi disfraz?"
+    m 3hub "¿Te gusta mi cosplay?"
 
 # game/script-holidays.rpy:991
 translate spanish greeting_o31_rin_abb60cbd:
@@ -400,7 +400,7 @@ translate spanish greeting_o31_rin_3d2bf81a:
 translate spanish greeting_o31_rin_0f67f201:
 
     # extend 1eub "so I hope you like the costume!"
-    extend 1eub "¡así que espero que te guste el disfraz!"
+    extend 1eub "¡así que espero que te guste el cosplay!"
 
 # game/script-holidays.rpy:1018
 translate spanish greeting_o31_orcaramelo_hatsune_miku_37bc5fc4:
@@ -448,7 +448,7 @@ translate spanish greeting_o31_orcaramelo_hatsune_miku_ca51c6c3:
 translate spanish greeting_o31_orcaramelo_hatsune_miku_970dbea0:
 
     # m 3eua "I think this costume really suits me."
-    m 3eua "Creo que este disfraz realmente me sienta bien."
+    m 3eua "Creo que este cosplay realmente me queda bien."
 
 # game/script-holidays.rpy:1033
 translate spanish greeting_o31_orcaramelo_hatsune_miku_787a0add:
@@ -544,7 +544,7 @@ translate spanish greeting_o31_orcaramelo_sakuya_izayoi_c239ac1c:
 translate spanish greeting_o31_orcaramelo_sakuya_izayoi_4c76e978:
 
     # m 3eub "What do you think of my costume choice?"
-    m 3eub "¿Qué opinas de mi elección de disfraz?"
+    m 3eub "¿Qué opinas de mi elección de cosplay?"
 
 # game/script-holidays.rpy:1075
 translate spanish greeting_o31_orcaramelo_sakuya_izayoi_b1f212e1:
@@ -742,7 +742,7 @@ translate spanish greeting_o31_hatana_2b_a9bf07b7:
 translate spanish greeting_o31_hatana_2b_a75a2c96:
 
     # m 2hub "I think it's a really cool costume, thanks again for giving it to me!"
-    m 2hub "¡Creo que es un disfraz realmente genial, gracias de nuevo por dármelo!"
+    m 2hub "¡Creo que es un cosplay realmente genial, gracias de nuevo por dármelo!"
 
 # game/script-holidays.rpy:1167
 translate spanish greeting_o31_hatana_2b_ed2b7647:
@@ -1492,7 +1492,7 @@ translate spanish greeting_trick_or_treat_back_costume_b99866ea:
 translate spanish greeting_trick_or_treat_back_costume_ca32b875:
 
     # m 2eub "Dressing up and going out was still really great!"
-    m 2eub "¡Disfrazarse y salir aun así fue genial!"
+    m 2eub "¡Aun así, fue genial disfrazarme y salir!"
 
 # game/script-holidays.rpy:1695
 translate spanish greeting_trick_or_treat_back_costume_18566ee6:
@@ -1912,13 +1912,13 @@ translate spanish mas_d25_monika_christmas_d68c0e32:
 translate spanish mas_d25_monika_christmas_d4b40c84:
 
     # m 1lkbsa "Maybe it's just the snow[dlg_var]..."
-    m 1lkbsa "Tal vez sea solo la nieve[dlg_var]..."
+    m 1lkbsa "Tal vez sea solo la nieve[dlg_var!t]..."
 
 # game/script-holidays.rpy:2837
 translate spanish mas_d25_monika_christmas_d83b7cfe:
 
     # m 1lkbsa "Maybe it's [dlg_var]just the holiday season..."
-    m 1lkbsa "Tal vez sea [dlg_var]solo la temporada navideña..."
+    m 1lkbsa "Tal vez sea solo la temporada navideña[dlg_var!t]..."
 
 # game/script-holidays.rpy:2839
 translate spanish mas_d25_monika_christmas_8e580a96:
@@ -9819,7 +9819,7 @@ translate spanish strings:
 
     # game/script-holidays.rpy:2794
     old "the decorations, or "
-    new "las decoraciones, o "
+    new ", o las decoraciones"
 
     # game/script-holidays.rpy:2830
     old "Merry Christmas, [m_name]."

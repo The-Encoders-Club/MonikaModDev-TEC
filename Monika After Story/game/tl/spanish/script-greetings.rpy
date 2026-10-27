@@ -2905,7 +2905,7 @@ translate spanish greeting_amnesia_2d9cd596:
 translate spanish greeting_amnesia_80931e2f:
 
     # extend 1rksdlc "[end_of_line]"
-    extend 1rksdlc "[end_of_line]"
+    extend 1rksdlc "[end_of_line!t]"
 
 # game/script-greetings.rpy:2228
 translate spanish greeting_amnesia_9d546d24:

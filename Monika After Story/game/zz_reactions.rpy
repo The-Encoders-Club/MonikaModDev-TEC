@@ -1134,13 +1134,13 @@ label mas_reaction_gift_generic_sprite_json:
 
                 # we have a complete description, so use it here
                 if spr_obj.dlg_plur:
-                    sprite_str = _("these ") + renpy.substitute(spr_obj.dlg_desc)
-                    item_ref = _("them")
+                    sprite_str = __("these ") + renpy.substitute(spr_obj.dlg_desc)
+                    item_ref = __("them")
                     its = _("they're")
 
                 else:
-                    sprite_str = _("this ") + renpy.substitute(spr_obj.dlg_desc)
-                    item_ref = _("it")
+                    sprite_str = __("this ") + renpy.substitute(spr_obj.dlg_desc)
+                    item_ref = __("it")
                     its = _("it's")
 
                 acs_quip = renpy.substitute(renpy.translation.translate_string(renpy.random.choice(acs_quips)))
