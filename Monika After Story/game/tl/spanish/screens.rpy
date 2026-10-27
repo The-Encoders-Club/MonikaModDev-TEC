@@ -324,6 +324,12 @@ translate spanish strings:
     old "Change Renderer"
     new "Cambiar Motor"
 
+    old "Permissions"
+    new "Permisos"
+
+    old "Access your phone's settings to grant or deny special permissions for the application."
+    new "Accede a los ajustes del teléfono para conceder o revocar permisos especiales para la aplicación."
+
     # game/screens.rpy:1469
     old "Disable Animation"
     new "Quitar Animaciones"

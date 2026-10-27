@@ -81,6 +81,11 @@ init python in mas_windowutils:
                 "win32api/win32gui failed to be imported, disabling notifications: {}".format(e)
             )
 
+    elif renpy.android:
+        # Android Platform Native Support
+        store.mas_windowreacts.can_show_notifs = True
+        store.mas_windowreacts.can_do_windowreacts = True
+
     elif renpy.linux:
         #Get session type
         session_type = os.environ.get("XDG_SESSION_TYPE")
@@ -333,6 +338,37 @@ init python in mas_windowutils:
 
         return ""
 
+    def _getActiveWindowHandle_Android():
+        """
+        Gets the active foreground package on Android via AwarenessService JNI
+
+        NOTE: Only works while MAS is in PiP or a floating/split window.
+        In fullscreen the player is looking at MAS, so there's no other app to react to.
+        """
+        if not renpy.android:
+            return u""
+
+        try:
+            from jnius import autoclass
+            try:
+                PythonActivity = autoclass("org.renpy.android.PythonSDLActivity")
+            except Exception:
+                PythonActivity = autoclass("org.renpy.android.PythonActivity")
+
+            activity = PythonActivity.mActivity
+            if activity is None:
+                return u""
+
+            #isInMultiWindowMode also covers MIUI floating windows (freeform)
+            if not (activity.isInPictureInPictureMode() or activity.isInMultiWindowMode()):
+                return u""
+
+            AwarenessService = autoclass("com.tec.monikaafterstory.AwarenessService")
+            pkg = AwarenessService.getForegroundPackage(activity)
+            return unicode(pkg) if pkg else u""
+        except Exception as e:
+            return u""
+
     def _getActiveWindowHandle_OSX():
         """
         Gets the active window on macOS
@@ -381,6 +417,171 @@ init python in mas_windowutils:
         title = title.replace("'", "'\\''") # better safe than sorry
         os.system("notify-send '{0}' '{1}' -a 'Monika' -u low".format(title, body))
         return True
+
+    def _resolveNotifImagePath(image_path):
+        """
+        Resolves a notification image path relative to the Monika After Story folder
+
+        IN:
+            image_path - path relative to the Monika After Story folder
+                (e.g. "game/Submods/my_submod/notif/monika.png")
+
+        OUT:
+            absolute path to the image, or None if it's invalid, missing,
+            or outside the Monika After Story folder
+        """
+        if not image_path:
+            return None
+
+        rel_path = unicode(image_path).strip().replace("\\", "/")
+        #Only relative paths are allowed
+        if not rel_path or os.path.isabs(rel_path):
+            return None
+
+        base_dir = os.path.realpath(renpy.config.basedir)
+        full_path = os.path.realpath(os.path.join(base_dir, rel_path))
+
+        #Make sure we didn't escape the Monika After Story folder (e.g. with "..")
+        if not full_path.startswith(base_dir + os.sep):
+            return None
+
+        if not os.path.isfile(full_path):
+            return None
+
+        return full_path
+
+    def _tryShowNotification_Android(title, body, image_path=None):
+        """
+        Pushes a native Android notification via NotificationHelper.
+
+        IN:
+            title - notification title
+            body - notification body
+            image_path - optional avatar image, relative to the Monika After Story folder.
+                If missing or invalid, the app logo is used
+                (Default: None)
+
+        OUT:
+            bool. True if the notification was successfully sent, False otherwise
+        """
+        if not renpy.android:
+            return False
+        try:
+            from jnius import autoclass
+            try:
+                PythonActivity = autoclass("org.renpy.android.PythonSDLActivity")
+            except Exception:
+                PythonActivity = autoclass("org.renpy.android.PythonActivity")
+
+            NotificationHelper = autoclass("com.tec.monikaafterstory.NotificationHelper")
+
+            img = _resolveNotifImagePath(image_path)
+            return bool(NotificationHelper.showImmediateNotification(PythonActivity.mActivity, unicode(title), unicode(body), img))
+        except Exception as e:
+            return False
+
+    def mas_android_is_pip_enabled():
+        """
+        Reads the PiP enabled state directly from the external file.
+        Avoids polluting persistent.
+        """
+        try:
+            import os
+            data_file = "/storage/emulated/0/Monika After Story/log/.data"
+            if os.path.exists(data_file):
+                with open(data_file, "r") as f:
+                    return f.read().strip() == "1"
+        except Exception:
+            pass
+        return False
+
+    def mas_android_toggle_pip(enabled):
+        """
+        Toggles persistent PiP mode on Android.
+        Writes preference directly to the obscurity file and updates Activity parameters.
+        """
+        if not renpy.android:
+            return
+        try:
+            import os
+            from jnius import autoclass
+
+            log_dir = "/storage/emulated/0/Monika After Story/log"
+            if not os.path.exists(log_dir):
+                os.makedirs(log_dir)
+
+            data_file = os.path.join(log_dir, ".data")
+            with open(data_file, "w") as f:
+                f.write("1" if enabled else "0")
+
+            try:
+                PythonActivity = autoclass("org.renpy.android.PythonSDLActivity")
+            except Exception:
+                PythonActivity = autoclass("org.renpy.android.PythonActivity")
+
+            try:
+                PythonActivity.setPipEnabled(enabled)
+            except Exception:
+                pass
+
+            CurrentActivity = PythonActivity.mActivity
+            if CurrentActivity:
+                try:
+                    MASApp = autoclass("com.tec.monikaafterstory.MASApplication")
+                    MASApp.setPipMode(CurrentActivity, enabled)
+                except Exception:
+                    pass
+
+                _VERSION = autoclass('android.os.Build$VERSION')
+                if _VERSION.SDK_INT >= 31:
+                    Rational = autoclass('android.util.Rational')
+                    PictureInPictureParamsBuilder = autoclass('android.app.PictureInPictureParams$Builder')
+                    builder = PictureInPictureParamsBuilder()
+                    builder.setAspectRatio(Rational(16, 9))
+                    builder.setAutoEnterEnabled(enabled)
+                    CurrentActivity.setPictureInPictureParams(builder.build())
+        except Exception as e:
+            mas_utils.mas_log.error("Error toggling PiP mode: {}".format(e))
+        renpy.restart_interaction()
+
+    def mas_android_sync_pip_mode():
+        if mas_android_is_pip_enabled():
+            mas_android_toggle_pip(True)
+        else:
+            mas_android_toggle_pip(False)
+
+    try:
+        if not hasattr(store.config, "start_callbacks"):
+            store.config.start_callbacks = []
+        if mas_android_sync_pip_mode not in store.config.start_callbacks:
+            store.config.start_callbacks.append(mas_android_sync_pip_mode)
+    except Exception:
+        pass
+
+    def mas_android_open_permissions():
+        """
+        Opens Android Settings for Usage Access (to allow Window Reactions).
+        """
+        if not renpy.android:
+            return
+        try:
+            from jnius import autoclass
+            try:
+                PythonActivity = autoclass("org.renpy.android.PythonSDLActivity")
+            except Exception:
+                PythonActivity = autoclass("org.renpy.android.PythonActivity")
+
+            AwarenessService = autoclass("com.tec.monikaafterstory.AwarenessService")
+            AwarenessService.requestUsagePermission(PythonActivity.mActivity)
+        except Exception as e:
+            try:
+                _Intent = autoclass('android.content.Intent')
+                _Settings = autoclass('android.provider.Settings')
+                intent = _Intent(_Settings.ACTION_USAGE_ACCESS_SETTINGS)
+                intent.addFlags(_Intent.FLAG_ACTIVITY_NEW_TASK)
+                PythonActivity.mActivity.startActivity(intent)
+            except Exception as e2:
+                mas_utils.mas_log.error("Error opening Android permissions: {}".format(e2))
 
     def _tryShowNotification_OSX(title, body):
         """
@@ -580,6 +781,18 @@ init python in mas_windowutils:
         getMASWindowPos = _getMASWindowPos_Windows
         getMousePos = _getAbsoluteMousePos_Windows
 
+    elif renpy.android:
+        _window_get = _getActiveWindowHandle_Android
+        _tryShowNotif = _tryShowNotification_Android
+        getMASWindowPos = store.dummy
+        getMousePos = store.dummy
+
+        isCursorAboveMASWindow = return_false
+        isCursorBelowMASWindow = return_false
+        isCursorLeftOfMASWindow = return_false
+        isCursorRightOfMASWindow = return_false
+        isCursorInMASWindow = return_true
+
     else:
         if renpy.linux:
             _window_get = _getActiveWindowHandle_Linux
@@ -626,6 +839,79 @@ init python:
     #List of hwnd IDs to destroy
     destroy_list = list()
 
+    # Dictionary of mapped base apps for Android window reactions (fallback)
+    MAS_PACKAGE_MAP = {
+        "youtube": [
+            "com.google.android.youtube",
+            "com.google.android.youtube.tv",
+            "org.schabi.newpipe",
+            "app.revanced.android.youtube",
+        ],
+        "twitter": [
+            "com.twitter.android",
+            "com.twitter.android.lite",
+            "com.x.android",
+        ],
+        "reddit": [
+            "com.reddit.frontpage",
+            "com.rubenmayayo.reddit",
+            "ml.docilealligator.infinityforreddit",
+        ],
+        "twitch": [
+            "tv.twitch.android.app",
+        ],
+        "netflix": [
+            "com.netflix.mediaclient",
+        ],
+        "crunchyroll": [
+            "com.crunchyroll.crunchyroid",
+        ],
+        "pinterest": [
+            "com.pinterest",
+        ],
+        "duolingo": [
+            "com.duolingo",
+        ],
+        "github": [
+            "com.github.android",
+        ],
+        "discord": [
+            "com.discord",
+        ],
+        "spotify": [
+            "com.spotify.music",
+        ],
+        "word": [
+            "com.microsoft.office.word",
+            "com.google.android.apps.docs.editors.docs",
+            "org.libreoffice",
+        ],
+        "docs": [
+            "com.google.android.apps.docs.editors.docs",
+        ],
+        "danbooru": [
+            "com.booru.danbooru",
+        ],
+        "4chan": [
+            "com.adam.aslfms",
+            "org.moparisthebest.clover",
+        ],
+    }
+
+    def mas_register_app_package(category_name, package_name):
+        """
+        Allows submods to dynamically register Android package names to a category.
+        """
+        cat = category_name.lower().strip()
+        pkg_list = MAS_PACKAGE_MAP.setdefault(cat, [])
+        if isinstance(package_name, (list, tuple, set)):
+            for p in package_name:
+                if p not in pkg_list:
+                    pkg_list.append(p)
+        else:
+            if package_name not in pkg_list:
+                pkg_list.append(package_name)
+
     #START: Utility methods
     def mas_canCheckActiveWindow():
         """
@@ -649,7 +935,7 @@ init python:
             return store.mas_windowutils._window_get()
         return ""
 
-    def mas_display_notif(title, body, group=None, skip_checks=False):
+    def mas_display_notif(title, body, group=None, skip_checks=False, image_path=None):
         """
         Notification creation method
 
@@ -660,6 +946,8 @@ init python:
                 (Default: None)
             skip_checks - Whether or not we skips checks
                 (Default: False)
+            image_path - Optional avatar image, relative to the Monika After Story folder (Android only)
+                (Default: None)
         OUT:
             bool indicating status (notif shown or not (by check))
 
@@ -685,13 +973,21 @@ init python:
             )
         ):
             #Now we make the notif
-            notif_success = mas_windowutils._tryShowNotif(
-                renpy.substitute(title),
-                renpy.substitute(renpy.random.choice(body))
-            )
+            if renpy.android:
+                notif_success = mas_windowutils._tryShowNotif(
+                    renpy.substitute(title),
+                    renpy.substitute(renpy.random.choice(body)),
+                    image_path=image_path
+                )
+            else:
+                notif_success = mas_windowutils._tryShowNotif(
+                    renpy.substitute(title),
+                    renpy.substitute(renpy.random.choice(body))
+                )
 
             #Play the notif sound if we have that enabled and notif was successful
-            if persistent._mas_notification_sounds and notif_success:
+            #NOTE: On Android, NotificationHelper already handles the audio stream and channel sound
+            if persistent._mas_notification_sounds and notif_success and not renpy.android:
                 renpy.sound.play("mod_assets/sounds/effects/notif.wav")
 
             #Now we return true if notif was successful, false otherwise
@@ -710,15 +1006,15 @@ init python:
 
     def mas_isInActiveWindow(regexp, active_window_handle=None):
         """
-        Checks if ALL keywords are in the active window name
+        Checks if the active window matches the given category, regex, or package name.
+        Supports both PC (window titles) and Android (foreground package names).
+
         IN:
             regexp:
-                Regex pattern to identify the window
-
+                Category name, regex pattern, comma-separated string, or list of categories
             active_window_handle:
-                String representing the handle of the active window
-                If None, it's fetched
-                (Default: None)
+                String representing the handle/package of the active window.
+                If None, it is fetched.
         """
 
         #Don't do work if we don't have to
@@ -729,7 +1025,60 @@ init python:
         if active_window_handle is None:
             active_window_handle = mas_getActiveWindowHandle()
 
-        return bool(re.findall(regexp, active_window_handle))
+        if not active_window_handle:
+            return False
+
+        import re
+
+        # Parse category / regex input into individual items
+        raw_items = []
+        if isinstance(regexp, (list, tuple, set)):
+            for entry in regexp:
+                if isinstance(entry, basestring):
+                    for part in entry.split(","):
+                        p = part.strip()
+                        if p:
+                            raw_items.append(p)
+        elif isinstance(regexp, basestring):
+            for part in regexp.split(","):
+                p = part.strip()
+                if p:
+                    raw_items.append(p)
+        else:
+            return False
+
+        if not raw_items:
+            return False
+
+        if renpy.android:
+            # Android matching against foreground package name
+            # 1. Direct package match (e.g. "com.zhiliaoapp.musically" == active_window_handle)
+            for item in raw_items:
+                if item.lower() == active_window_handle.lower():
+                    return True
+
+            # 2. Mapped fallback (only for base apps in MAS_PACKAGE_MAP)
+            for item in raw_items:
+                item_lower = item.lower()
+                for cat_key, pkg_list in MAS_PACKAGE_MAP.iteritems():
+                    if cat_key in item_lower:
+                        if active_window_handle in pkg_list:
+                            return True
+            return False
+
+        else:
+            # PC matching against window title
+            for item in raw_items:
+                # Skip package names on PC if accompanied by title
+                if item.startswith(("com.", "org.", "net.", "tv.", "app.", "io.")) and " " not in item:
+                    continue
+                try:
+                    if re.search(item, active_window_handle):
+                        return True
+                except Exception:
+                    pass
+
+            return False
 
     def mas_clearNotifs():
         """
@@ -753,7 +1102,7 @@ init python:
             if (
                 Event._filterEvent(ev, unlocked=True, aff=store.mas_curr_affection)
                 and ev.checkConditional()
-                and mas_isInActiveWindow(ev.category[0], active_window_handle)
+                and mas_isInActiveWindow(ev.category, active_window_handle)
                 and ((not store.mas_globals.in_idle_mode) or (store.mas_globals.in_idle_mode and ev.show_in_idle))
                 and mas_notifsEnabledForGroup(ev.rules.get("notif-group"))
             ):
@@ -828,5 +1177,7 @@ init python:
 
         ASSUMES: renpy.windows
         """
-        store.mas_clearNotifs()
-        store.mas_windowutils.win32gui.UnregisterClass(__tip.classAtom, __tip.hinst)
+        if renpy.windows:
+            store.mas_clearNotifs()
+            if hasattr(store.mas_windowutils, "win32gui") and hasattr(__tip, "classAtom"):
+                store.mas_windowutils.win32gui.UnregisterClass(__tip.classAtom, __tip.hinst)

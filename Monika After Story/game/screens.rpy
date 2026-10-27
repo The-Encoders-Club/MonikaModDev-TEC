@@ -1448,8 +1448,12 @@ screen preferences():
                 vbox:
                     style_prefix "generic_fancy_check"
                     label _("Display")
-                    textbutton _("Window") action Preference("display", "window")
-                    textbutton _("Fullscreen") action Preference("display", "fullscreen")
+                    textbutton _("Window"):
+                        action (Function(store.mas_windowutils.mas_android_toggle_pip, True) if renpy.android else Preference("display", "window"))
+                        selected (store.mas_windowutils.mas_android_is_pip_enabled() if renpy.android else None)
+                    textbutton _("Fullscreen"):
+                        action (Function(store.mas_windowutils.mas_android_toggle_pip, False) if renpy.android else Preference("display", "fullscreen"))
+                        selected ((not store.mas_windowutils.mas_android_is_pip_enabled()) if renpy.android else None)
 
 #                vbox:
 #                    style_prefix "check"
@@ -1468,6 +1472,11 @@ screen preferences():
                         textbutton _("Change Renderer"):
                             style "check_button"
                             action Function(renpy.call_in_new_context, "mas_gmenu_start")
+                    else:
+                        textbutton _("Permissions"):
+                            style "check_button"
+                            action [Play("sound", gui.activate_sound), Function(store.mas_windowutils.mas_android_open_permissions)]
+                            hovered tooltip.Action(_("Access your phone's settings to grant or deny special permissions for the application."))
 
                     textbutton _("Disable Animation") action ToggleField(persistent, "_mas_disable_animations")
 
