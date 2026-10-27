@@ -663,7 +663,16 @@ init 5 python in mas_nou:
             This should be called on init, but after class creation
             """
             nou_ma_dir = os.path.join(ASSETS, "sfx")
-            nou_sfx = os.listdir(os.path.join(config.gamedir, nou_ma_dir))
+
+            if renpy.android:
+                clean_dir = nou_ma_dir.replace("\\", "/").rstrip("/") + "/"
+                nou_sfx = [
+                    f[len(clean_dir):]
+                    for f in renpy.list_files()
+                    if f.startswith(clean_dir) and "/" not in f[len(clean_dir):]
+                ]
+            else:
+                nou_sfx = os.listdir(os.path.join(config.gamedir, nou_ma_dir))
 
             cls._reset_sfx()
 
@@ -5350,19 +5359,30 @@ init -10 python in mas_cardgames:
         Scans the folder with the desk sprites and fills the desk sprites map
         """
         sprites_map = dict()
-        # Get the sprites we have
-        for file in store.MASDockingStation(GAME_DIR_PATH + DESK_SPRITES_PATH).getPackageList():
-            # Remove the extension
-            key = file.rpartition(".")[0]
-            if key:
-                sprites_map[key] = file
+        if renpy.android:
+            clean_dir = DESK_SPRITES_PATH.replace("\\", "/").rstrip("/") + "/"
+            for f in renpy.list_files():
+                if f.startswith(clean_dir):
+                    filename = f[len(clean_dir):]
+                    if "/" not in filename:
+                        key = filename.rpartition(".")[0]
+                        if key:
+                            sprites_map[key] = filename
+        else:
+            # Get the sprites we have
+            for file in store.MASDockingStation(GAME_DIR_PATH + DESK_SPRITES_PATH).getPackageList():
+                # Remove the extension
+                key = file.rpartition(".")[0]
+                if key:
+                    sprites_map[key] = file
 
         # Fill the map with the sprites (or use the def as a fallback)
         fb = sprites_map.get(store.mas_background.MBG_DEF)
         for bg_id in store.mas_background.BACKGROUND_MAP.iterkeys():
             if bg_id not in DESK_SPRITES_MAP:
                 filename = sprites_map.get(bg_id, fb)
-                DESK_SPRITES_MAP[bg_id] = MASFilterSwitch(DESK_SPRITES_PATH + filename)
+                if filename:
+                    DESK_SPRITES_MAP[bg_id] = MASFilterSwitch(DESK_SPRITES_PATH + filename)
 
     class DeskSpriteSwitch(renpy.display.core.Displayable):
         """

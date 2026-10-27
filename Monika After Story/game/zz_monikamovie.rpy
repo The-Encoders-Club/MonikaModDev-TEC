@@ -25,8 +25,11 @@ label mas_monikamovie:
                 self.checkMovies()
 
             def checkMovies(self):
-                with open(os.path.join(gamedir, "movies-info.mms"),"r") as f: #duplicated code
-                    lines = f.readlines()
+                if renpy.android:
+                    lines = renpy.file("movies-info.mms").read().splitlines(True)
+                else:
+                    with open(os.path.join(gamedir, "movies-info.mms"),"r") as f: #duplicated code
+                        lines = f.readlines()
                 listOfStrings = [x.strip() for x in lines]
 
                 #Now we parse the info
@@ -119,8 +122,11 @@ label mas_monikamovie:
                 return data.replace('"','')
 
             def retrieveMovie(self, movieName):
-                with open(os.path.join(gamedir, "movies-info.mms"),"r") as f:
-                    lines = f.readlines()
+                if renpy.android:
+                    lines = renpy.file("movies-info.mms").read().splitlines(True)
+                else:
+                    with open(os.path.join(gamedir, "movies-info.mms"),"r") as f:
+                        lines = f.readlines()
                 listOfStrings = [x.strip() for x in lines]
 
                 #Now we parse the info

@@ -180,6 +180,14 @@ init -45 python:
             if not self.enabled:
                 return False
 
+            if renpy.android:
+                track = self._trackPackage(package_name).replace("\\", "/")
+                for pfx in ["game/", renpy.config.gamedir.replace("\\", "/") + "/"]:
+                    if track.startswith(pfx):
+                        track = track[len(pfx):]
+                if renpy.loadable(track):
+                    return True
+
             return self.__check_access(
                 self._trackPackage(package_name),
                 check_read
@@ -296,6 +304,17 @@ init -45 python:
             """
             if not self.enabled:
                 return None
+
+            if renpy.android:
+                track = self._trackPackage(package_name).replace("\\", "/")
+                for pfx in ["game/", renpy.config.gamedir.replace("\\", "/") + "/"]:
+                    if track.startswith(pfx):
+                        track = track[len(pfx):]
+                if renpy.loadable(track):
+                    try:
+                        return renpy.file(track)
+                    except:
+                        pass
 
             ### Check access
             if not self.checkForPackage(package_name):
