@@ -98,3 +98,6 @@ Monika After Story/game/poems.rpy
 Monika After Story/game/poems_special.rpy
 Monika After Story/game/script-poemgame.rpy
 Monika After Story/game/transforms.rpy
+
+# VS Code workspace files
+*.code-workspace
