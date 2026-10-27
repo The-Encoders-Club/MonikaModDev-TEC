@@ -78,7 +78,12 @@ init -45 python:
 
         # The default docking station is the characters folder
         DEF_STATION = "/characters/"
-        DEF_STATION_PATH = os.path.normcase(renpy.config.basedir + DEF_STATION)
+        if renpy.android:
+            DEF_STATION_PATH = os.path.normcase(
+                os.environ.get("ANDROID_OLD_PUBLIC", renpy.config.basedir) + DEF_STATION
+            )
+        else:
+            DEF_STATION_PATH = os.path.normcase(renpy.config.basedir + DEF_STATION)
 
         # default read size in bytes
         # NOTE: we use 4095 here since 3 divides evenly into 4095
@@ -1484,9 +1489,12 @@ init 200 python in mas_dockstat:
         ### monikachr
         moni_chr = None
         try:
-            moni_chr = open(os.path.normcase(
-                renpy.config.basedir + "/game/mod_assets/monika/mbase"
-            ), "rb")
+            if renpy.android:
+                moni_chr = renpy.file("mod_assets/monika/mbase")
+            else:
+                moni_chr = open(os.path.normcase(
+                    renpy.config.basedir + "/game/mod_assets/monika/mbase"
+                ), "rb")
 
             # NOTE: moin_chr is going to be less than 200KB, this be fine
             moni_buffer.write(moni_chr.read())
