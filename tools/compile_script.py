@@ -28,6 +28,14 @@ except ImportError:
 
 RPYC2_HEADER = b"RENPY RPC2" if sys.version_info[0] >= 3 else "RENPY RPC2"
 
+# Scripts of the original game that sit loose in game/ for development. They belong to Team Salvato,
+# so they stay out of the bundle: on Android the engine loads them from the user's scripts.rpa.
+# The list is stored in the bundle ("original_scripts"), which is where the engine reads it from
+ORIGINAL_GAME_SCRIPTS = frozenset([
+    "cgs", "console", "effects", "glitchtext", "gui", "poems", "poems_special",
+    "script-poemgame", "transforms",
+])
+
 def read_rpyc(file_path):
     """
     Reads an .rpyc file and returns (bindata, digest, slot).
@@ -100,9 +108,15 @@ def build_bundle(game_dir=None, output_path=None):
 
     rpyc_files = []
     for root, dirs, files in os.walk(game_dir):
-        # Ignore cache and save folders
+        # Ignore cache and save folders, submods (they're installed apart and loaded on their own)
+        # and dev folders (developer tools that don't go into a release)
         rel_root = os.path.relpath(root, game_dir).replace("\\", "/")
-        if rel_root.startswith("cache") or rel_root.startswith("saves"):
+        if (
+            rel_root.startswith("cache")
+            or rel_root.startswith("saves")
+            or rel_root.lower().startswith("submods")
+            or "dev" in rel_root.lower().split("/")
+        ):
             continue
         for f in files:
             if f.endswith(".rpyc"):
@@ -118,6 +132,9 @@ def build_bundle(game_dir=None, output_path=None):
         fn_rel = os.path.relpath(path, game_dir).replace("\\", "/")
         if fn_rel.endswith(".rpyc"):
             fn_rel = fn_rel[:-5]
+
+        if fn_rel in ORIGINAL_GAME_SCRIPTS:
+            continue
 
         bindata, digest, slot = read_rpyc(path)
         if bindata is None:
@@ -149,6 +166,7 @@ def build_bundle(game_dir=None, output_path=None):
         "count": len(records),
         "files": records,
         "bytecode_raw": bytecode_raw,
+        "original_scripts": sorted(ORIGINAL_GAME_SCRIPTS),
     }
 
     # Protocol 2 is universally supported across Python 2.3+ and Python 3.x
