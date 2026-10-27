@@ -30,8 +30,36 @@ init 1:
     #
     #   NOTE: other things to note:
     #       on o31, we cannot have islands event
-    define mas_decoded_islands = store.mas_island_event.decode_data()
-    define mas_cannot_decode_islands = not mas_decoded_islands
+    if renpy.android:
+        python:
+            class _LazyDecodedIslands(object):
+                def __init__(self, negate=False):
+                    self._negate = negate
+                    self._cached = None
+
+                def _get(self):
+                    if self._cached is None:
+                        self._cached = store.mas_island_event.decode_data()
+                    return self._cached
+
+                def __nonzero__(self):
+                    val = bool(self._get())
+                    return not val if self._negate else val
+
+                def __bool__(self):
+                    return self.__nonzero__()
+
+                def __eq__(self, other):
+                    return bool(self) == bool(other)
+
+                def __ne__(self, other):
+                    return bool(self) != bool(other)
+
+        define mas_decoded_islands = _LazyDecodedIslands(False)
+        define mas_cannot_decode_islands = _LazyDecodedIslands(True)
+    else:
+        define mas_decoded_islands = store.mas_island_event.decode_data()
+        define mas_cannot_decode_islands = not mas_decoded_islands
 
     python:
         def mas_canShowIslands(flt=None):
@@ -2001,7 +2029,7 @@ init 5 python:
             unlocked=False,
             rules={"no_unlock": None, "bookmark_rule": store.mas_bookmarks_derand.WHITELIST},
             aff_range=(mas_aff.ENAMORED, None),
-            flags=EV_FLAG_DEF if mas_canShowIslands(False) else EV_FLAG_HFM
+            flags=EV_FLAG_DEF if (True if renpy.android else mas_canShowIslands(False)) else EV_FLAG_HFM
         ),
         restartBlacklist=True
     )

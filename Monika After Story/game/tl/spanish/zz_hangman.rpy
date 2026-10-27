@@ -562,7 +562,7 @@ init 999 python:
 
     # If already initialized at startup under Spanish:
 
-    if _preferences.language == "spanish":
+    if not renpy.android and _preferences.language == "spanish":
 
         _patched_build_all_lists()
 
@@ -572,7 +572,8 @@ init 999 python:
     if hasattr(config, "change_language_callbacks"):
         config.change_language_callbacks.append(_mas_spanish_language_callback)
     # Apply it at game start according to current preference
-    try:
-        _mas_spanish_language_callback(renpy.game.preferences.language)
-    except Exception:
-        pass
+    if not renpy.android:
+        try:
+            _mas_spanish_language_callback(renpy.game.preferences.language)
+        except Exception:
+            pass

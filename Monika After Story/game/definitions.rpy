@@ -1268,6 +1268,9 @@ python early:
             ASSUMES:
                 mas_all_ev_db
             """
+            if renpy.android:
+                return
+
             for ev in mas_all_ev_db.itervalues():
                 if ev.conditional is not None:
                     try:

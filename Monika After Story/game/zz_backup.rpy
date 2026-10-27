@@ -712,8 +712,15 @@ init -900 python:
             not store.mas_per_check.is_per_bad()
             and persistent._mas_moni_chksum is None
     ):
-        __mas__memoryCleanup()
-        __mas__memoryBackup()
+        if renpy.android:
+            def _mas_deferred_cleanup_and_backup():
+                __mas__memoryCleanup()
+                __mas__memoryBackup()
+
+            config.start_callbacks.append(_mas_deferred_cleanup_and_backup)
+        else:
+            __mas__memoryCleanup()
+            __mas__memoryBackup()
 
 
 ### now for some dialogue bits courtesy of chibika

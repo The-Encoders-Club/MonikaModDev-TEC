@@ -13,10 +13,18 @@ default persistent._mas_pm_added_custom_bgm = False
 # music inits first, so the screen can be made well
 init -1 python in songs:
     import os
-    import mutagen.mp3 as muta3
-    import mutagen.oggopus as mutaopus
-    import mutagen.oggvorbis as mutaogg
     import store
+
+    from store import renpy
+
+    if renpy.android:
+        muta3 = None
+        mutaopus = None
+        mutaogg = None
+    else:
+        import mutagen.mp3 as muta3
+        import mutagen.oggopus as mutaopus
+        import mutagen.oggvorbis as mutaogg
 
     # MUSICAL CONSTANTS
     # SONG NAMES
@@ -420,7 +428,10 @@ init -1 python in songs:
         RETURNS:
             mutagen.mp3.EasyMP3 object, or None if we coudlnt do it
         """
+        global muta3
         try:
+            if muta3 is None:
+                import mutagen.mp3 as muta3
             return muta3.EasyMP3(filepath)
         except:
             return None
@@ -451,7 +462,10 @@ init -1 python in songs:
         RETURNS:
             mutagen.ogg.OggVorbis or None if we coudlnt get the info
         """
+        global mutaogg
         try:
+            if mutaogg is None:
+                import mutagen.oggvorbis as mutaogg
             return mutaogg.OggVorbis(filepath)
         except:
             return None
@@ -648,7 +662,10 @@ init -1 python in songs:
         RETURNS:
             mutagen.ogg.OggOpus or None if we couldnt get the info
         """
+        global mutaopus
         try:
+            if mutaopus is None:
+                import mutagen.oggopus as mutaopus
             return mutaopus.OggOpus(filepath)
         except:
             return None
