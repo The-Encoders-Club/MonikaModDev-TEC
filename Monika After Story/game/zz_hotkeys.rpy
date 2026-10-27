@@ -384,3 +384,77 @@ init python:
         config.underlay.append(renpy.Keymap(mas_hide_windows=_mas_hide_windows))
         config.underlay.append(renpy.Keymap(derandom_topic=_mas_hk_derandom_topic))
         config.underlay.append(renpy.Keymap(bookmark_topic=_mas_hk_bookmark_topic))
+
+        #Android has no right click: holding a finger still does a right click
+        #(or takes a screenshot while the interface is hidden)
+        #NOTE: it goes in the emulator overlay, the topmost displayables of every interaction,
+        #so it gets touches before the dialogue or the hidden interface take them.
+        #That list is reset when the interface is created, so add it here (runtime), only once
+        if renpy.android and not any(
+            isinstance(disp, _MASAndroidTouchGestures)
+            for disp in renpy.display.emulator.overlay
+        ):
+            renpy.display.emulator.overlay.append(_MASAndroidTouchGestures())
+
+
+    class _MASAndroidTouchGestures(renpy.Displayable):
+        """
+        Android only, holding a finger still on the screen:
+            - does a right click, so MAS and submods react to it like on PC
+            - takes a screenshot instead while the interface is hidden, since there's no
+              quick menu then
+
+        NOTE: it runs when the finger is lifted, otherwise lifting it would undo what it did
+        """
+        #Seconds the finger has to be held for a right click
+        DURATION = 0.7
+
+        #Seconds the finger has to be held for a screenshot (interface hidden)
+        SCREENSHOT_DURATION = 1.5
+
+        #Pixels the finger can move while held
+        RADIUS = 15
+
+        def __init__(self):
+            super(_MASAndroidTouchGestures, self).__init__()
+            self.start_time = None
+            self.start_pos = None
+
+        def render(self, width, height, st, at):
+            return renpy.Render(0, 0)
+
+        def event(self, ev, x, y, st):
+            import pygame
+            import time
+
+            if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
+                self.start_time = time.time()
+                self.start_pos = (x, y)
+
+            elif ev.type == pygame.MOUSEMOTION and self.start_time is not None:
+                if (
+                    abs(x - self.start_pos[0]) > self.RADIUS
+                    or abs(y - self.start_pos[1]) > self.RADIUS
+                ):
+                    self.start_time = None
+
+            elif ev.type == pygame.MOUSEBUTTONUP and ev.button == 1:
+                held_for = time.time() - self.start_time if self.start_time is not None else 0
+                self.start_time = None
+
+                if _windows_hidden:
+                    if held_for >= self.SCREENSHOT_DURATION:
+                        _screenshot()
+
+                        #Don't let the same press show the interface again
+                        raise renpy.IgnoreEvent()
+
+                elif held_for >= self.DURATION:
+                    #A real right click where the finger was (like renpy/test/testmouse.py does)
+                    pygame.event.post(pygame.event.Event(pygame.MOUSEBUTTONDOWN, pos=ev.pos, button=3))
+                    pygame.event.post(pygame.event.Event(pygame.MOUSEBUTTONUP, pos=ev.pos, button=3))
+
+                    #Don't let the same press advance the dialogue too
+                    raise renpy.IgnoreEvent()
+
+            return None

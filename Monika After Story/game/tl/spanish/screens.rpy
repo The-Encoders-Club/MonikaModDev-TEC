@@ -458,6 +458,14 @@ translate spanish strings:
     old "Derandom"
     new "Desistir"
 
+    # game/screens.rpy:726
+    old "Mark"
+    new "Marcar"
+
+    # game/screens.rpy:728
+    old "Screenshot{#quick menu}"
+    new "Captura"
+
     # game/screens.rpy:1893
     old "Fullscreen{#shortcut}"
     new "Pantalla completa{#shortcut}"

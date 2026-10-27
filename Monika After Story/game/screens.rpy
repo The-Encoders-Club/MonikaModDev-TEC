@@ -720,6 +720,13 @@ screen quick_menu():
 
 #            textbutton _("Load") action ShowMenu('load')
             textbutton _("Load") action Function(_mas_quick_menu_cb, "load")
+
+            #Android has no keyboard for these hotkeys
+            if renpy.android:
+                textbutton _("Mark") action Function(_mas_hk_bookmark_topic)
+                textbutton _("Derandom") action Function(_mas_hk_derandom_topic)
+                textbutton _("Screenshot{#quick menu}") action Function(_screenshot)
+
             #textbutton _("Q.Save") action QuickSave()
             #textbutton _("Q.Load") action QuickLoad()
 
