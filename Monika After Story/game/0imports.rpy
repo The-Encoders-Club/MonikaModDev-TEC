@@ -70,10 +70,24 @@ init -1505 python in mas_can_import:
             """
             import certifi
             certifi.set_parent_dir(renpy.config.gamedir)
+
+            if renpy.android:
+                target = certifi.where()
+                if not os.path.exists(target):
+                    try:
+                        target_dir = os.path.dirname(target)
+                        if not os.path.exists(target_dir):
+                            os.makedirs(target_dir)
+                        with open(target, "wb") as f:
+                            f.write(renpy.file("python-packages/certifi/cacert.pem").read())
+                    except Exception:
+                        pass
+
             self.__th_set_cert_avail(certifi.has_cert())
 
             # start the cert update - this will be checked later.
-            self.start_cert_update()
+            if not renpy.android:
+                self.start_cert_update()
 
             return True
 
@@ -243,9 +257,14 @@ init -1505 python in mas_can_import:
             ssl_pkg = "python-packages/ssl"
             bit64 = "x86_64"
             bit32 = "i686"
-            new_ssl = None
+            if renpy.android:
+                try:
+                    import ssl
+                    new_ssl = ssl
+                except ImportError:
+                    new_ssl = None
 
-            if platform.system() == "Windows":
+            elif platform.system() == "Windows":
                 sys.path.append(os.path.normcase(os.path.join(
                     renpy.config.gamedir,
                     ssl_pkg,

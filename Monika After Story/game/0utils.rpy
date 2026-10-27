@@ -5,6 +5,8 @@ init -1500 python:
     import singleton
     me = singleton.SingleInstance()
 
+    if renpy.android:
+        ANDROID_MASBASE = renpy.config.basedir
 
 init -1500 python in mas_utils:
     # ssl/https usage checks
