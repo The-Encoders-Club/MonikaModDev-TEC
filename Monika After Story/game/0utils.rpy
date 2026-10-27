@@ -280,8 +280,9 @@ python early in mas_logging:
         NOTE: ALL LOGS ARE IN renpy.config.basedir/log/
         All logs flush and rotate once they're 5 mb in size.
         """
+        _log_ext = ".txt" if renpy.android else ".log"
         _kwargs = {
-            "filename": os.path.join(LOG_PATH, name + '.log'),
+            "filename": os.path.join(LOG_PATH, name + _log_ext),
             "mode": ("a" if append else "w"),
             "encoding": "utf-8",
             "delay": header is False #We auto delay here if no header to only gen the file once we need to

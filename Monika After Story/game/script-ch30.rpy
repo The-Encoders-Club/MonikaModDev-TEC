@@ -335,8 +335,12 @@ init python:
             pass
 
     try:
-        renpy.file("../characters/monika.chr")
-        initial_monika_file_check = True
+        chr_path = os.path.normpath(os.path.join(renpy.config.basedir, "characters", "monika.chr"))
+        if os.path.exists(chr_path):
+            initial_monika_file_check = True
+        else:
+            renpy.file("../characters/monika.chr")
+            initial_monika_file_check = True
     except:
         #Monika will mention that you don't have a char file in ch30_main instead
         pass
