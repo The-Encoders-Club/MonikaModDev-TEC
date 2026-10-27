@@ -2821,6 +2821,34 @@ init python:
         return mas_findEVL(event_label) > -1
 
 
+    def mas_unseenEVLs(event_labels, exclude=None):
+        """
+        Gets the event labels that have not been seen and are not in the
+        event list, in the same order. Same result as keeping the labels for
+        which mas_seenEvent is False, but the event list is read only once.
+
+        IN:
+            event_labels - iterable of event labels to check
+            exclude - label to leave out of the result
+                (Default: None)
+
+        RETURNS: list of event labels
+        """
+        seen_label = renpy.seen_label
+        idx = evhand.EventListItem.IDX_EVENT_LABEL
+        queued = set(data[idx] for data in persistent.event_list)
+
+        return [
+            ev_label
+            for ev_label in event_labels
+            if (
+                not seen_label(ev_label)
+                and ev_label not in queued
+                and ev_label != exclude
+            )
+        ]
+
+
     def mas_rmEVL(event_label):
         """
         REmoves an event from the event list if it exists
@@ -3084,7 +3112,10 @@ label call_next_event:
 
         # Save persistent here in case of a crash
         # to recover data - see restartEvent()
-        renpy.save_persistent()
+        # (only when an event was popped; if the list was empty nothing
+        # changed and the save would be a ~50ms stall for no reason)
+        if _ev_list_item:
+            renpy.save_persistent()
 
     if _ev_list_item and renpy.has_label(_ev_list_item.evl):
         # TODO: we should have a way to keep track of how many topics/hr
@@ -3286,11 +3317,10 @@ label prompt_menu:
 
         # we exclude 'mas_show_unseen' from the unseen list since it's only unlocked when the unseen menu is hidden
         # having it added to the unseen list just messes up the counter in the 'mas_show_unseen' prompt
-        unseen_event_labels = [
-            ev_label
-            for ev_label in sorted_event_labels
-            if not seen_event(ev_label) and ev_label != "mas_show_unseen"
-        ]
+        unseen_event_labels = mas_unseenEVLs(
+            sorted_event_labels,
+            exclude="mas_show_unseen"
+        )
 
         if len(unseen_event_labels) > 0 and persistent._mas_unsee_unseen:
             mas_showEVL('mas_show_unseen','EVE',unlock=True)
