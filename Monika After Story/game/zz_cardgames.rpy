@@ -5077,7 +5077,7 @@ screen nou_stats():
         "mod_assets/games/nou/pen.png"
     ) pos (210, 370) anchor (0.5, 0.5) at nou_pen_rotate_right
 
-    text _("Our score!") font ("tl/spanish/m1_fixed.ttf" if _preferences.language == "spanish" else "gui/font/m1.ttf") pos (87, 110) anchor (0, 0.5) at nou_note_rotate_left
+    text _("Our score!") font ("mod_assets/font/m1_fixed.ttf" if _preferences.language in ("spanish", "portuguese", "vietnamese") else "gui/font/m1.ttf") pos (87, 110) anchor (0, 0.5) at nou_note_rotate_left
 
     # For one-round games we show wins
     if mas_nou.get_house_rule("points_to_win") == 0:
