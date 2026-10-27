@@ -839,79 +839,6 @@ init python:
     #List of hwnd IDs to destroy
     destroy_list = list()
 
-    # Dictionary of mapped base apps for Android window reactions (fallback)
-    MAS_PACKAGE_MAP = {
-        "youtube": [
-            "com.google.android.youtube",
-            "com.google.android.youtube.tv",
-            "org.schabi.newpipe",
-            "app.revanced.android.youtube",
-        ],
-        "twitter": [
-            "com.twitter.android",
-            "com.twitter.android.lite",
-            "com.x.android",
-        ],
-        "reddit": [
-            "com.reddit.frontpage",
-            "com.rubenmayayo.reddit",
-            "ml.docilealligator.infinityforreddit",
-        ],
-        "twitch": [
-            "tv.twitch.android.app",
-        ],
-        "netflix": [
-            "com.netflix.mediaclient",
-        ],
-        "crunchyroll": [
-            "com.crunchyroll.crunchyroid",
-        ],
-        "pinterest": [
-            "com.pinterest",
-        ],
-        "duolingo": [
-            "com.duolingo",
-        ],
-        "github": [
-            "com.github.android",
-        ],
-        "discord": [
-            "com.discord",
-        ],
-        "spotify": [
-            "com.spotify.music",
-        ],
-        "word": [
-            "com.microsoft.office.word",
-            "com.google.android.apps.docs.editors.docs",
-            "org.libreoffice",
-        ],
-        "docs": [
-            "com.google.android.apps.docs.editors.docs",
-        ],
-        "danbooru": [
-            "com.booru.danbooru",
-        ],
-        "4chan": [
-            "com.adam.aslfms",
-            "org.moparisthebest.clover",
-        ],
-    }
-
-    def mas_register_app_package(category_name, package_name):
-        """
-        Allows submods to dynamically register Android package names to a category.
-        """
-        cat = category_name.lower().strip()
-        pkg_list = MAS_PACKAGE_MAP.setdefault(cat, [])
-        if isinstance(package_name, (list, tuple, set)):
-            for p in package_name:
-                if p not in pkg_list:
-                    pkg_list.append(p)
-        else:
-            if package_name not in pkg_list:
-                pkg_list.append(package_name)
-
     #START: Utility methods
     def mas_canCheckActiveWindow():
         """
@@ -1006,15 +933,20 @@ init python:
 
     def mas_isInActiveWindow(regexp, active_window_handle=None):
         """
-        Checks if the active window matches the given category, regex, or package name.
-        Supports both PC (window titles) and Android (foreground package names).
+        Checks if ALL keywords are in the active window name
 
         IN:
             regexp:
-                Category name, regex pattern, comma-separated string, or list of categories
+                Regex pattern to identify the window, or a window react category.
+                A category is a list whose first item is the regex used on PC, and the
+                rest are the Android package names of the app
+                (e.g. ["- YouTube", "com.google.android.youtube"])
+
             active_window_handle:
-                String representing the handle/package of the active window.
-                If None, it is fetched.
+                String representing the handle of the active window
+                (the foreground package on Android)
+                If None, it's fetched
+                (Default: None)
         """
 
         #Don't do work if we don't have to
@@ -1028,57 +960,19 @@ init python:
         if not active_window_handle:
             return False
 
-        import re
+        #NOTE: not isinstance(regexp, list), in Ren'Py list is RevertableList and a plain list wouldn't match
+        if not isinstance(regexp, basestring):
+            #On Android, the package names must match exactly
+            if renpy.android:
+                return active_window_handle in regexp[1:]
 
-        # Parse category / regex input into individual items
-        raw_items = []
-        if isinstance(regexp, (list, tuple, set)):
-            for entry in regexp:
-                if isinstance(entry, basestring):
-                    for part in entry.split(","):
-                        p = part.strip()
-                        if p:
-                            raw_items.append(p)
-        elif isinstance(regexp, basestring):
-            for part in regexp.split(","):
-                p = part.strip()
-                if p:
-                    raw_items.append(p)
-        else:
+            regexp = regexp[0]
+
+        #A plain regex has no package names, so it can't match anything on Android
+        elif renpy.android:
             return False
 
-        if not raw_items:
-            return False
-
-        if renpy.android:
-            # Android matching against foreground package name
-            # 1. Direct package match (e.g. "com.zhiliaoapp.musically" == active_window_handle)
-            for item in raw_items:
-                if item.lower() == active_window_handle.lower():
-                    return True
-
-            # 2. Mapped fallback (only for base apps in MAS_PACKAGE_MAP)
-            for item in raw_items:
-                item_lower = item.lower()
-                for cat_key, pkg_list in MAS_PACKAGE_MAP.iteritems():
-                    if cat_key in item_lower:
-                        if active_window_handle in pkg_list:
-                            return True
-            return False
-
-        else:
-            # PC matching against window title
-            for item in raw_items:
-                # Skip package names on PC if accompanied by title
-                if item.startswith(("com.", "org.", "net.", "tv.", "app.", "io.")) and " " not in item:
-                    continue
-                try:
-                    if re.search(item, active_window_handle):
-                        return True
-                except Exception:
-                    pass
-
-            return False
+        return bool(re.findall(regexp, active_window_handle))
 
     def mas_clearNotifs():
         """

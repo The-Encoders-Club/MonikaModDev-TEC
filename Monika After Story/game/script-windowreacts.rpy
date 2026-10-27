@@ -3,7 +3,7 @@ init 5 python:
         Event(
             persistent._mas_windowreacts_database,
             eventlabel="mas_wrs_pinterest",
-            category=["Pinterest"],
+            category=["Pinterest", "com.pinterest"],
             rules={
                 "notif-group": "Window Reactions",
                 "skip alert": None,
@@ -36,7 +36,7 @@ init 5 python:
         Event(
             persistent._mas_windowreacts_database,
             eventlabel="mas_wrs_duolingo",
-            category=["Duolingo"],
+            category=["Duolingo", "com.duolingo"],
             rules={
                 "notif-group": "Window Reactions",
                 "skip alert": None,
@@ -157,7 +157,7 @@ init 5 python:
         Event(
             persistent._mas_windowreacts_database,
             eventlabel="mas_wrs_youtube",
-            category=["- YouTube"],
+            category=["- YouTube", "com.google.android.youtube", "app.revanced.android.youtube", "org.schabi.newpipe"],
             rules={
                 "notif-group": "Window Reactions",
                 "skip alert": None,
@@ -269,7 +269,7 @@ init 5 python:
         Event(
             persistent._mas_windowreacts_database,
             eventlabel="mas_wrs_twitter",
-            category=["/ Twitter"],
+            category=["/ Twitter", "com.twitter.android"],
             rules={
                 "notif-group": "Window Reactions",
                 "skip alert": None,
@@ -428,7 +428,7 @@ init 5 python:
         Event(
             persistent._mas_windowreacts_database,
             eventlabel="mas_wrs_reddit",
-            category=[r"(?i)reddit"],
+            category=[r"(?i)reddit", "com.reddit.frontpage"],
             rules={
                 "notif-group": "Window Reactions",
                 "skip alert": None,
@@ -527,7 +527,7 @@ init 5 python:
         Event(
             persistent._mas_windowreacts_database,
             eventlabel="mas_wrs_netflix",
-            category=["Netflix"],
+            category=["Netflix", "com.netflix.mediaclient"],
             rules={
                 "notif-group": "Window Reactions",
                 "skip alert": None,
@@ -560,7 +560,7 @@ init 5 python:
         Event(
             persistent._mas_windowreacts_database,
             eventlabel="mas_wrs_twitch",
-            category=["- Twitch"],
+            category=["- Twitch", "tv.twitch.android.app"],
             rules={
                 "notif-group": "Window Reactions",
                 "skip alert": None,
@@ -593,7 +593,7 @@ init 5 python:
         Event(
             persistent._mas_windowreacts_database,
             eventlabel="mas_wrs_word_processor",
-            category=['Google Docs|LibreOffice Writer|Microsoft Word'],
+            category=['Google Docs|LibreOffice Writer|Microsoft Word', "com.google.android.apps.docs.editors.docs", "com.microsoft.office.word", "org.documentfoundation.libreoffice"],
             rules={
                 "notif-group": "Window Reactions",
                 "skip alert": None,
@@ -626,7 +626,7 @@ init 5 python:
         Event(
             persistent._mas_windowreacts_database,
             eventlabel="mas_wrs_crunchyroll",
-            category=[r"(?i)crunchyroll"],
+            category=[r"(?i)crunchyroll", "com.crunchyroll.crunchyroid"],
             rules={
                 "notif-group": "Window Reactions",
                 "skip alert": None,
