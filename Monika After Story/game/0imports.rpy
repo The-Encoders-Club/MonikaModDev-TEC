@@ -73,15 +73,22 @@ init -1505 python in mas_can_import:
 
             if renpy.android:
                 target = certifi.where()
-                if not os.path.exists(target):
-                    try:
-                        target_dir = os.path.dirname(target)
-                        if not os.path.exists(target_dir):
-                            os.makedirs(target_dir)
-                        with open(target, "wb") as f:
-                            f.write(renpy.file("python-packages/certifi/cacert.pem").read())
-                    except Exception:
-                        pass
+                try:
+                    # The files of the disk are read before the ones of the apk, so the original must be read BEFORE
+                    # the file is created, or the new empty file is what gets copied. An empty one is made again
+                    if os.path.isfile(target) and os.path.getsize(target) == 0:
+                        os.remove(target)
+
+                    if not os.path.exists(target):
+                        cert_data = renpy.file("python-packages/certifi/cacert.pem").read()
+                        if cert_data:
+                            target_dir = os.path.dirname(target)
+                            if not os.path.exists(target_dir):
+                                os.makedirs(target_dir)
+                            with open(target, "wb") as f:
+                                f.write(cert_data)
+                except Exception:
+                    pass
 
             self.__th_set_cert_avail(certifi.has_cert())
 
