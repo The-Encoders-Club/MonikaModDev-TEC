@@ -43,7 +43,7 @@ La adaptación y el mantenimiento de este proyecto son posibles gracias al traba
     <a href="https://github.com/InkedYoru01" title="InkedYoru01"><img src="https://github.com/InkedYoru01.png" width="12%" style="max-width: 105px; aspect-ratio: 1/1; border-radius: 8px; margin: 4px;" alt="InkedYoru01"/></a>
 </p>
 
-Para ver la lista completa de personas que han contribuido al desarrollo del mod original y a esta traducción, revisa el archivo de [Créditos](https://github.com/Slytharbez/MonikaModDev-TEC/blob/main/Credits.md).
+Para ver la lista completa de personas que han contribuido al desarrollo del mod original y a esta traducción, revisa el archivo de [Créditos](https://github.com/The-Encoders-Club/MonikaModDev-TEC/blob/main/CREDITS.md).
 
 ## 📥 Cómo instalar Monika After Story en Español
 Para disfrutar de Monika After Story en español, sigue este proceso sencillo:
@@ -61,10 +61,10 @@ Para disfrutar de Monika After Story en español, sigue este proceso sencillo:
 
 > [!CAUTION]
 > **NO descargues el proyecto desde el botón verde Code > Download ZIP.**
-> Ten en cuenta que este es el "entorno de trabajo" y podría requerir ajustes manuales o compilación técnica para funcionar correctamente en el juego. Descarga siempre las versiones oficiales desde la sección de **[Releases](https://github.com/Slytharbez/MonikaModDev-TEC/releases)**.  
+> Ten en cuenta que este es el "entorno de trabajo" y podría requerir ajustes manuales o compilación técnica para funcionar correctamente en el juego. Descarga siempre las versiones oficiales desde la sección de **[Releases](https://github.com/The-Encoders-Club/MonikaModDev-TEC/releases)**.  
 
 > [!TIP]
-> **Si es tu primera vez instalando MAS, te recomendamos revisar nuestra Guía de Instalación que se encuentra en nuestra [Wiki](https://github.com/Slytharbez/Monika-After-Story-ES/wiki/%F0%9F%93%A5-Instalaci%C3%B3n-de-MAS).**
+> **Si es tu primera vez instalando MAS, te recomendamos revisar nuestra Guía de Instalación que se encuentra en nuestra [Wiki](https://github.com/The-Encoders-Club/MonikaModDev-TEC/wiki/Instalaci%C3%B3n).**
 > Contiene tutoriales visuales paso a paso para asegurar que el mod se instale correctamente sin conflictos de archivos.
 
 ## 🤝 Colaboración y Soporte
@@ -75,19 +75,20 @@ Si encuentras un fallo técnico en el motor del juego, mecánicas de programaci�
 * 🐛 Reporta un error técnico en el [Repositorio Oficial de MAS](https://github.com/Monika-After-Story/MonikaModDev/issues).
 * 💬 Envía una sugerencia de contenido [aquí](https://github.com/Monika-After-Story/MonikaModDev/issues/new?labels=suggestion&body=Your%20suggestion%20goes%20here&title=%5BSuggestion%5D%20-%20).
 
-### 2. Sobre la Traducción o el Port (The Encoders Club)
+### 2. Sobre la Traducción (The Encoders Club)
 Si encuentras errores de ortografía, diálogos sin traducir o problemas con la traducción en español:
 * 💬 Abre un tema de discusión en nuestro [Apartado de Discusiones de GitHub](https://github.com/The-Encoders-Club/Monika-After-Story-ES/discussions).
-* 📖 Revisa las pautas de estilo y formato en [Pautas de contribución](Pautas-de-contribución) si deseas enviar una corrección tú mismo.
+* 📖 Revisa las pautas de estilo y formato en [Pautas de contribución](https://github.com/The-Encoders-Club/MonikaModDev-TEC/wiki/Pautas-de-contribuci%C3%B3n) si deseas enviar una corrección tú mismo.
 
 ## 🌐 Comunidad
 
 ### 🏅 Traducción y Soporte (The Encoders Club)
 <a href="https://discord.gg/v8RzNxeZ5m"><img align="right" src="https://discordapp.com/api/guilds/1191061790835093564/widget.png?style=banner1"/></a>
 
-Únete a nuestro servidor oficial de Discord para recibir asistencia con cualquier problema que se te presente, reportar errores en la traducción o simplemente compartir con otros miembros de la comunidad hispana. Además, te invitamos a suscribirte a nuestro canal de YouTube, donde publicamos tutoriales de instalación, avances de los proyectos y guías detalladas que sirven como apoyo para poder ayudarte con todo lo relacionado al mod.
+Únete a nuestro servidor oficial de Discord para recibir asistencia con cualquier problema que se te presente, reportar errores en la traducción o simplemente compartir con otros miembros de la comunidad hispana. Además, te invitamos a suscribirte a nuestro canal de YouTube y a seguirnos en TikTok, donde publicamos tutoriales de instalación, avances de los proyectos y guías detalladas que sirven como apoyo para poder ayudarte con todo lo relacionado al mod.
 
 [![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@TheEncodersClub)
+[![TikTok](https://img.shields.io/badge/TikTok-000000?style=for-the-badge&logo=tiktok&logoColor=white)](https://www.tiktok.com/@the.encoders.club)
 
 <br clear="right">
 
@@ -101,7 +102,7 @@ Para estar al tanto de las novedades globales del mod, te recomendamos unirte al
 <br clear="right">
 
 > [!IMPORTANT]
-> Recuerda seguir las normas de convivencia detalladas en el [Código de conducta](Código-de-conducta) en todo momento al interactuar con la comunidad.
+> Recuerda seguir las normas de convivencia detalladas en el [Código de conducta](https://github.com/The-Encoders-Club/MonikaModDev-TEC/wiki/C%C3%B3digo-de-conducta) en todo momento al interactuar con la comunidad.
 
 ## 🤔 Preguntas frecuentes y desarrollo
 
@@ -116,6 +117,7 @@ Hacemos nuestro mejor esfuerzo por cumplir con las [directrices para trabajos de
 
 ## 🏗️ Estado de la compilación (Build Status)
 * <a href="https://github.com/The-Encoders-Club/MonikaModDev-TEC/tree/main"><img src="https://img.shields.io/badge/Traducción-main-4CAF50?style=flat-square&logo=github" alt="main"></a> **Estado de nuestra traducción en español en la rama de desarrollo.**
+* <a href="https://github.com/The-Encoders-Club/MonikaModDev-TEC/tree/android"><img src="https://img.shields.io/badge/Port-android-3DDC84?style=flat-square&logo=android&logoColor=white" alt="android"></a> **Estado del port para Android.**
 * <a href="https://github.com/Monika-After-Story/MonikaModDev/tree/master"><img src="https://img.shields.io/badge/Estable-master-blue?style=flat-square&logo=github" alt="master"></a> **Estado de la rama principal del código original y oficial del mod en inglés.**
 
 > **Inicio del proyecto:** [23/12/2023](https://www.youtube.com/watch?v=1KVam6mi7k8)  
