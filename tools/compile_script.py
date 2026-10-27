@@ -34,6 +34,9 @@ RPYC2_HEADER = b"RENPY RPC2" if sys.version_info[0] >= 3 else "RENPY RPC2"
 ORIGINAL_GAME_SCRIPTS = frozenset([
     "cgs", "console", "effects", "glitchtext", "gui", "poems", "poems_special",
     "script-poemgame", "transforms",
+    # It defines the class RectCluster, which the glitch transforms of MAS use (the Pong easter egg, the
+    # special effects). Without it Android fails with NameError when one of them is drawn.
+    "script-exclusives2-natsuki",
 ])
 
 def read_rpyc(file_path):
