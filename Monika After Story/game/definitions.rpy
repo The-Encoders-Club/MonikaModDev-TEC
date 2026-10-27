@@ -1598,9 +1598,6 @@ python early:
                 True if this event passes the filter, False if not
             """
 
-            # collections allow us to match all
-            from collections import Counter
-
             # NOTE: this is done in an order to minimize branching.
 
             # now lets filter
@@ -1742,6 +1739,23 @@ python early:
             if action and len(action) == 0:
                 flt_args[act_key] = None
 
+            # fast path: when only filters that are stored in the event's data
+            # row are used, read that row once per event (every attribute read
+            # goes through __getattr__, which is slow with thousands of
+            # events). Anything else goes through _filterEvent as before.
+            for key in flt_args:
+                if key not in Event._ROW_FLT:
+                    break
+
+            else:
+                return Event._filterEventsRows(
+                    events,
+                    flt_args.get("unlocked"),
+                    flt_args.get("random"),
+                    flt_args.get("pool"),
+                    flt_args.get("aff")
+                )
+
             filt_ev_dict = dict()
 
             # python 2
@@ -1749,6 +1763,88 @@ python early:
                 # time to apply filtering rules
                 if Event._filterEvent(v, **flt_args):
                     filt_ev_dict[k] = v
+
+            return filt_ev_dict
+
+        # filters that _filterEventsRows can apply
+        _ROW_FLT = ("unlocked", "random", "pool", "aff")
+
+        @staticmethod
+        def _filterEventsRows(events, unlocked, random, pool, aff):
+            """
+            Same result as calling _filterEvent on every event with the given
+            unlocked, random, pool and aff filters (None ignores a filter),
+            but reading each event's data row once.
+
+            RETURNS: new dict with the events that pass
+            """
+            names = Event.T_EVENT_NAMES
+            idx_unlocked = names["unlocked"]
+            idx_random = names["random"]
+            idx_pool = names["pool"]
+            idx_aff_range = names["aff_range"]
+            between_aff = store.mas_affection._betweenAff
+
+            # results of the affection check by aff range. They only depend
+            # on the range and aff, so they are kept for this call only.
+            aff_ok = dict()
+
+            filt_ev_dict = dict()
+
+            for k, ev in events.iteritems():
+                try:
+                    row = ev.per_eventdb.get(ev.eventlabel, None)
+
+                except AttributeError:
+                    # not an Event? use the regular filter
+                    if Event._filterEvent(
+                            ev,
+                            unlocked=unlocked,
+                            random=random,
+                            pool=pool,
+                            aff=aff
+                    ):
+                        filt_ev_dict[k] = ev
+                    continue
+
+                if not row:
+                    # raises the same exception as reading the attribute
+                    ev.unlocked
+
+                if unlocked is not None and row[idx_unlocked] != unlocked:
+                    continue
+
+                if aff is not None:
+                    aff_range = row[idx_aff_range]
+                    if aff_range is not None:
+                        try:
+                            passes = aff_ok[aff_range]
+
+                        except KeyError:
+                            passes = aff_ok[aff_range] = between_aff(
+                                aff_range[0],
+                                aff,
+                                aff_range[1]
+                            )
+
+                        except TypeError:
+                            # unhashable range (a list), no caching
+                            passes = between_aff(
+                                aff_range[0],
+                                aff,
+                                aff_range[1]
+                            )
+
+                        if not passes:
+                            continue
+
+                if random is not None and row[idx_random] != random:
+                    continue
+
+                if pool is not None and row[idx_pool] != pool:
+                    continue
+
+                filt_ev_dict[k] = ev
 
             return filt_ev_dict
 
@@ -1784,22 +1880,42 @@ python early:
             if include_none:
                 none_labels = list()
 
-            # insertion sort
-            eventlabels = list()
+            # split the events that have an unlock_date from the ones that
+            # dont. The date is read from the event's data row, which is
+            # what Event.__getattr__ does, but once per event.
+            idx_unlock_date = Event.T_EVENT_NAMES["unlock_date"]
+            dated_events = list()
             for ev in ev_list:
 
-                if ev.unlock_date is not None:
-                    index = 0
+                try:
+                    row = ev.per_eventdb.get(ev.eventlabel, None)
 
-                    while (index < len(eventlabels)
-                            and ev.unlock_date < events[
-                                eventlabels[index]
-                            ].unlock_date):
-                        index += 1
-                    eventlabels.insert(index, ev.eventlabel)
+                except AttributeError:
+                    # not an Event, use the attribute
+                    unlock_date = ev.unlock_date
+
+                else:
+                    if not row:
+                        # raises the same exception as reading the attribute
+                        ev.unlock_date
+
+                    unlock_date = row[idx_unlock_date]
+
+                if unlock_date is not None:
+                    dated_events.append((unlock_date, ev.eventlabel))
 
                 elif include_none: # eventlabel was none
                     none_labels.append(ev.eventlabel)
+
+            # sort, newest first. This used to be an insertion sort, which
+            # is quadratic and took ~70ms with the whole event database.
+            # The list is reversed before the (stable) sort so events with
+            # the same unlock_date end up in the same order the insertion
+            # sort gave them (the later one goes first).
+            dated_events.reverse()
+            dated_events.sort(key=lambda item: item[0], reverse=True)
+
+            eventlabels = [item[1] for item in dated_events]
 
             if include_none:
                 eventlabels.extend(none_labels)
