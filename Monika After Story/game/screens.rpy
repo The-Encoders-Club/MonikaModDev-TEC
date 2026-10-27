@@ -2472,6 +2472,63 @@ screen updater:
     timer 1.0 action Function(renpy.restart_interaction) repeat True
 
 
+# android: the same screen of the updater, with a button for the permission to install
+# apps. With it the apk downloads and the system installer opens, without it the apk
+# opens in the browser
+screen mas_updater_android_screen(u):
+    modal True
+
+    style_prefix "updater"
+
+    frame:
+        has side "t c b":
+            spacing gui._scale(10)
+
+        label _("Updater")
+
+        fixed:
+            vbox:
+                if u.step == "error":
+                    text _("An error has occured:")
+                    null height gui._scale(10)
+                    text "[u.message!q]"
+
+                elif u.step == "installing":
+                    text _(_TXT_FINISHED_UPDATING)
+
+                elif u.step == "downloading":
+                    text _("Downloading the update...")
+                    null height gui._scale(10)
+                    bar value u.progress range 1.0 left_bar Solid("#cc6699") right_bar Solid("#ffffff" if not mas_globals.dark_mode else "#13060d") thumb None
+
+                else:
+                    text _("Version [u.version] is available. Do you want to install it?")
+
+                    if not u.can_install:
+                        null height gui._scale(10)
+                        text _("Allow installing apps in Permissions so the update installs by itself. If you prefer not to, you can install the update manually by clicking the Proceed button.")
+
+        hbox:
+            spacing gui._scale(25)
+
+            if u.step == "installing":
+                textbutton _("Quit") action Return("quit")
+
+            elif u.step == "downloading":
+                textbutton _("Cancel") action Return("cancel")
+
+            else:
+                textbutton _("Proceed") action Return("proceed")
+
+                if u.step == "ask" and not u.can_install:
+                    textbutton _("Permissions") action Return("permission")
+
+                textbutton _("Cancel") action Return("cancel")
+
+    # comes back every so often so the progress and the permission are read again
+    timer 0.5 action Return("tick")
+
+
 style updater_button is confirm_button
 style updater_button_text is navigation_button_text
 style updater_label is gui_label

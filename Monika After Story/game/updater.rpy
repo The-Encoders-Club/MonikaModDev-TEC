@@ -13,6 +13,9 @@ default persistent._mas_just_updated = False
 define mas_updater.regular = "http://mas-updates.encodersclubservicies.dpdns.org/updates.json"
 define mas_updater.unstable = "http://dzfsgufpiee38.cloudfront.net/updates.json"
 
+# android reads its own file, written by the SDK next to the apk that is published
+define mas_updater.android = "http://mas-updates.encodersclubservicies.dpdns.org/updates-android.json"
+
 define mas_updater.force = False
 define mas_updater.timeout = 10 # timeout default
 define mas_updater._forced_updater_start_state = None
@@ -420,6 +423,14 @@ init -1 python:
                         thread_result.append(MASUpdaterDisplayable.STATE_NO_OK)
                         return
 
+                elif (
+                        server_response.status == 404
+                        and update_link == store.mas_updater.android
+                    ):
+                    # no apk update has been published, there is nothing to update to
+                    thread_result.append(MASUpdaterDisplayable.STATE_UPDATED)
+                    return
+
                 elif server_response.status != 200:
                     # didnt get an OK response
                     thread_result.append(MASUpdaterDisplayable.STATE_NO_OK)
@@ -444,6 +455,11 @@ init -1 python:
             except ValueError:
                 # error decoding the json
                 thread_result.append(MASUpdaterDisplayable.STATE_BAD_JSON)
+                return
+
+            # android has its own file and its own comparison
+            if update_link == store.mas_updater.android:
+                thread_result.append(store.mas_updater.androidCheck(read_json))
                 return
 
             # now to get the pretty version
@@ -685,7 +701,10 @@ init python in mas_updater:
 
         curr_time = time.time()
 
-        if renpy.game.persistent._mas_unstable_mode:
+        if renpy.android:
+            update_link = android
+
+        elif renpy.game.persistent._mas_unstable_mode:
             update_link = unstable
 
         else:
@@ -719,7 +738,8 @@ init python in mas_updater:
         # notify user
         renpy.game.persistent._mas_can_update = can_update
 
-        if force:
+        if force or renpy.android:
+            # android asks every time the game opens, it is one small json
             check_wait = 0
         else:
             # wait 24 hours before updating
@@ -729,6 +749,245 @@ init python in mas_updater:
             return update_link
 
         return None
+
+
+    # ANDROID
+    # The apk is downloaded to a folder of the public storage, checked against
+    # the sha256 of updates-android.json and handed to the system installer.
+    # Without the permission to install apps the user gets the link instead.
+
+    # info of the apk that is newer than the installed one, from updates-android.json
+    android_info = None
+
+    # state of the running download, see androidStartDownload
+    android_download = None
+
+    def _androidActivity():
+        from jnius import autoclass
+        return autoclass("org.renpy.android.PythonSDLActivity").mActivity
+
+    def _versionTuple(version):
+        """
+        "0.12.20" -> (0, 12, 20). None if it is not a dotted number.
+        """
+        try:
+            return tuple(int(x) for x in str(version).strip().split("."))
+        except ValueError:
+            return None
+
+    # read once, on the main thread: the check that runs at the start is a background thread
+    android_installed_code = None
+
+    def androidInstalledVersionCode():
+        """
+        The version code of the installed apk, None if it can't be read.
+        """
+        global android_installed_code
+
+        if android_installed_code is None:
+            try:
+                android_installed_code = int(_androidActivity().getInstalledVersionCode())
+            except Exception:
+                return None
+
+        return android_installed_code
+
+    def androidCheck(info):
+        """
+        Compares updates-android.json with the installed apk. The version of the
+        game goes first, only the same version compares the version code, so a
+        patch of the same version is still newer.
+
+        RETURNS: a MASUpdaterDisplayable state (behind, updated or bad json)
+        """
+        global android_info
+
+        try:
+            version = str(info["version"])
+            code = int(info["version_code"])
+            str(info["file"])
+            int(info["size"])
+            str(info["sha256"])
+
+        except (KeyError, TypeError, ValueError):
+            return renpy.store.MASUpdaterDisplayable.STATE_BAD_JSON
+
+        latest = _versionTuple(version)
+        current = _versionTuple(renpy.config.version)
+
+        if latest is None or current is None:
+            return renpy.store.MASUpdaterDisplayable.STATE_BAD_JSON
+
+        if latest > current:
+            behind = True
+
+        elif latest == current:
+            installed = androidInstalledVersionCode()
+            behind = installed is not None and code > installed
+
+        else:
+            behind = False
+
+        if not behind:
+            return renpy.store.MASUpdaterDisplayable.STATE_UPDATED
+
+        android_info = info
+        return renpy.store.MASUpdaterDisplayable.STATE_BEHIND
+
+    def androidCheckAgain():
+        """
+        Reads updates-android.json again, on the calling thread, to fill android_info.
+        """
+        renpy.store.MASUpdaterDisplayable._sendRequest(android, list())
+
+    def androidApkUrl(info):
+        """
+        Where the apk is: next to updates-android.json
+        """
+        return android.rpartition("/")[0] + "/" + info["file"]
+
+    def androidCanInstall():
+        """
+        True if the app may ask the system to install an apk.
+        """
+        try:
+            return bool(_androidActivity().canInstallApks())
+        except Exception:
+            return False
+
+    def androidInstall(path):
+        """
+        Opens the system installer. RETURNS: True if it could be opened.
+        """
+        try:
+            _androidActivity().installApk(path)
+            return True
+
+        except Exception:
+            return False
+
+    def androidOpenInstallSettings():
+        """
+        Opens the settings page where the user allows this app to install apps.
+        """
+        try:
+            _androidActivity().openInstallSettings()
+        except Exception:
+            pass
+
+    class AndroidState(object):
+        """
+        What the android screen of the updater shows.
+            step - ask, downloading or error
+            version - of the update, as the updater screen of the engine calls it
+            can_install - the app is allowed to install apps
+            progress - of the download, from 0 to 1
+            message - of the error
+        """
+
+        def __init__(self, version):
+            self.step = "ask"
+            self.version = version
+            self.can_install = False
+            self.progress = 0.0
+            self.message = None
+
+    def androidCancelDownload():
+        dl = android_download
+        if dl is not None and dl["state"] == "running":
+            dl["state"] = "cancelled"
+
+    def androidStartDownload(info):
+        """
+        Starts the download in a thread. android_download holds its state:
+            state - running, done, cancelled, space, bad or error
+            done, total - bytes
+            path - the apk, when done
+        """
+        import threading
+
+        global android_download
+
+        android_download = {
+            "state": "running",
+            "done": 0,
+            "total": int(info["size"]),
+            "path": None,
+        }
+
+        the_thread = threading.Thread(
+            target=_androidDownloadRun,
+            args=(android_download, info)
+        )
+        the_thread.daemon = True
+        the_thread.start()
+
+    def _androidDownloadRun(dl, info):
+        """
+        NOTE: designed to be called as a background thread
+        """
+        import hashlib
+        import os
+        import shutil
+        import urllib2
+
+        path = None
+
+        try:
+            folder = os.path.join(renpy.config.basedir, "apk_update")
+
+            # leftovers of an earlier download
+            if os.path.isdir(folder):
+                shutil.rmtree(folder)
+            os.makedirs(folder)
+
+            stat = os.statvfs(folder)
+            if stat.f_bavail * stat.f_frsize < dl["total"] * 1.1:
+                dl["state"] = "space"
+                return
+
+            path = os.path.join(folder, info["file"])
+            digest = hashlib.sha256()
+            response = urllib2.urlopen(androidApkUrl(info), timeout=30)
+
+            try:
+                with open(path, "wb") as apk:
+                    while dl["state"] == "running":
+                        block = response.read(256 * 1024)
+
+                        if not block:
+                            break
+
+                        apk.write(block)
+                        digest.update(block)
+                        dl["done"] += len(block)
+
+            finally:
+                response.close()
+
+            if dl["state"] != "running":
+                # cancelled
+                shutil.rmtree(folder, True)
+                return
+
+            if (
+                dl["done"] != dl["total"]
+                or digest.hexdigest() != str(info["sha256"]).lower()
+            ):
+                dl["state"] = "bad"
+                shutil.rmtree(folder, True)
+                return
+
+            dl["path"] = path
+            dl["state"] = "done"
+
+        except Exception:
+            dl["state"] = "error"
+
+            try:
+                shutil.rmtree(os.path.dirname(path), True)
+            except Exception:
+                pass
 
 
 init 10 python:
@@ -773,6 +1032,10 @@ init 10 python:
         """
         import threading
 
+        if renpy.android:
+            # needs java, so it is read here and not in the thread
+            store.mas_updater.androidInstalledVersionCode()
+
 #        _mas_backgroundUpdateCheck()
         the_thread = threading.Thread(
             target=_mas_backgroundUpdateCheck
@@ -816,6 +1079,11 @@ init -894 python:
         # reset the flag
         renpy.game.persistent._mas_just_updated = False
 
+        if renpy.android:
+            # the apk that was downloaded to update
+            import os
+            import shutil
+            shutil.rmtree(os.path.join(renpy.config.basedir, "apk_update"), True)
 
 
 label mas_updater_steam_issue:
@@ -946,7 +1214,7 @@ label update_now:
         if updater_selection > 0:
             if renpy.android:
                 $ persistent._update_last_checked[update_link] = time.time()
-                $ renpy.run(OpenURL("https://github.com/The-Encoders-Club/MonikaModDev-TEC/releases/latest"))
+                call mas_updater_android_install
                 return updater_selection
 
             # user wishes to update
@@ -974,4 +1242,112 @@ label update_now:
             $ persistent._update_last_checked[update_link] = time.time()
 
         return updater_selection
+    return
+
+# android: the screen is mas_updater_android_screen, in screens.rpy
+label mas_updater_android_install:
+    python:
+        android_info = mas_updater.android_info
+
+        if android_info is None:
+            # the check that found the update did not leave its info here, ask again
+            mas_updater.androidCheckAgain()
+            android_info = mas_updater.android_info
+
+    if android_info is None:
+        # the panel of the updater already told what went wrong with the check
+        return
+
+    python:
+        # the browser gets the secure link, there is no hash check on that download
+        android_url = mas_updater.androidApkUrl(android_info).replace("http://", "https://", 1)
+        android_u = mas_updater.AndroidState(android_info["version"])
+        android_done = False
+        android_waiting = False
+
+    while not android_done:
+        $ android_u.can_install = mas_updater.androidCanInstall()
+
+        if android_u.step in ("downloading", "installing"):
+            python:
+                android_dl = mas_updater.android_download
+                android_u.progress = min(1.0, float(android_dl["done"]) / max(android_dl["total"], 1))
+                android_dl_state = android_dl["state"]
+
+            if android_dl_state == "running":
+                call screen mas_updater_android_screen(android_u)
+
+                if _return == "cancel":
+                    $ mas_updater.androidCancelDownload()
+                    $ android_done = True
+
+            elif android_dl_state == "done":
+                if not android_waiting:
+                    # the installer closes the app when it installs, so the game is marked here like the PC updater does it
+                    call mas_updater_android_leave
+
+                    if mas_updater.androidInstall(android_dl["path"]):
+                        $ android_waiting = True
+                        $ android_u.step = "installing"
+
+                    else:
+                        # the installer could not be opened, the game goes on as if nothing happened
+                        $ persistent.closed_self = False
+                        $ persistent._mas_just_updated = False
+                        $ android_u.step = "error"
+                        $ android_u.message = _("The update could not be downloaded. The apk will open in your browser.")
+
+                else:
+                    # the system closes the app when it installs. If the user got out of the installer and is
+                    # here, the update did not happen: it can quit, it was not an update so it is not marked as one
+                    call screen mas_updater_android_screen(android_u)
+
+                    if _return == "quit":
+                        $ persistent._mas_just_updated = False
+                        $ renpy.save_persistent()
+                        jump _quit
+
+            elif android_dl_state == "cancelled":
+                $ android_done = True
+
+            elif android_dl_state == "space":
+                $ android_u.step = "error"
+                $ android_u.message = _("There is not enough free space to download the update.")
+
+            else:
+                $ android_u.step = "error"
+                $ android_u.message = _("The update could not be downloaded. The apk will open in your browser.")
+
+        else:
+            call screen mas_updater_android_screen(android_u)
+            $ android_choice = _return
+
+            if android_choice == "cancel":
+                $ android_done = True
+
+            elif android_choice == "permission":
+                $ mas_updater.androidOpenInstallSettings()
+
+            elif android_choice == "proceed":
+                if android_u.step == "error" or not android_u.can_install:
+                    # the browser takes over and the system may close the app, so it leaves like an update
+                    call mas_updater_android_leave
+                    $ renpy.run(OpenURL(android_url))
+                    jump _quit
+
+                else:
+                    $ mas_updater.androidStartDownload(android_info)
+                    $ android_u.step = "downloading"
+
+    return
+
+# the app is going to be closed by the system (the installer or the browser): it is saved and marked
+# as a normal exit and as an update, like the PC updater does it, or the next start takes it as a crash
+label mas_updater_android_leave:
+    $ persistent.closed_self = True
+    $ persistent._mas_just_updated = True
+    stop background
+    stop music
+    call quit
+    $ renpy.save_persistent()
     return

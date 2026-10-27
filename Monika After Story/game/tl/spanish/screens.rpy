@@ -762,6 +762,14 @@ translate spanish strings:
     old "The updates have been installed."
     new "Las actualizaciones se han instalado."
 
+    # game/screens.rpy: android
+    old "Downloading the update..."
+    new "Descargando la actualización..."
+
+    # game/screens.rpy: android
+    old "Allow installing apps in Permissions so the update installs by itself. If you prefer not to, you can install the update manually by clicking the Proceed button."
+    new "Activa la instalación de apps en Permisos para que la actualización se instale sola. Si deseas no activarlo puedes instalar la actualización manualmente haciendo clic en el botón Proceder."
+
     # game/screens.rpy:2425
     old "The updates were cancelled."
     new "Las actualizaciones fueron canceladas."

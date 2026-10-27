@@ -117,3 +117,11 @@ translate spanish strings:
     # game/updater.rpy:938
     old "Update"
     new "Actualizar"
+
+    # game/updater.rpy: android
+    old "There is not enough free space to download the update."
+    new "No hay espacio libre suficiente para descargar la actualización."
+
+    # game/updater.rpy: android
+    old "The update could not be downloaded. The apk will open in your browser."
+    new "No se pudo descargar la actualización. El APK se abrirá en tu navegador."
