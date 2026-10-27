@@ -1682,9 +1682,9 @@ init 999 python:
         def mas_get_player_nickname_es(*args, **kwargs):
             nickname = store.mas_get_player_nickname_original(*args, **kwargs)
             
-            if nickname is None:
+            if nickname is None or _preferences.language != "spanish":
                 return nickname
-                
+
             # Default nickname equivalence dictionary (lowercase)
             nickname_translations = {
                 "darling": "cariño",

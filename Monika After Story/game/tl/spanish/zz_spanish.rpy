@@ -22,7 +22,8 @@ init 1 python:
 
     _pronoun_map = getattr(store, "MAS_PRONOUN_GENDER_MAP", None)
 
-    if _pronoun_map is not None:
+    # Only in spanish: in english the words of the original map ([hero], [him]...) must stay as they are
+    if _pronoun_map is not None and _preferences.language == "spanish":
 
         _pronoun_map.update({
             "o_a": {"M": "o", "F": "a", "X": "e"},    # Ej: list[o_a] -> listo / lista / liste
@@ -66,6 +67,14 @@ python early:
 
         mas_logging = None
     import logging
+
+    def _log_is_spanish():
+        # The logs are only translated in spanish. This runs before the language is known on the first
+        # lines, which are translated as before
+        try:
+            return renpy.game.preferences.language == "spanish"
+        except Exception:
+            return True
     # We want to translate date strings in log headers, build info, and log messages
     log_strings_translations = {
         "LOAD": "CARGAR",
@@ -156,7 +165,7 @@ python early:
         log_dir = os.path.join(renpy.config.basedir, "log")
         mas_log_file = os.path.join(log_dir, "mas_log.log")
 
-        if os.path.exists(mas_log_file):
+        if _log_is_spanish() and os.path.exists(mas_log_file):
 
             with open(mas_log_file, "r") as f:
 
@@ -184,7 +193,7 @@ python early:
 
         def _spanish_makeRecord(self, name, level, fn, lno, msg, args, exc_info, func=None, extra=None):
 
-            if isinstance(msg, basestring):
+            if isinstance(msg, basestring) and _log_is_spanish():
 
                 msg = _translate_log_date(msg)
                 # Sort by length descending to prevent substring collisions
@@ -201,6 +210,9 @@ python early:
         logging.Formatter._original_format = logging.Formatter.format
 
         def _spanish_format_base(self, record):
+
+            if not _log_is_spanish():
+                return logging.Formatter._original_format(self, record)
 
             if isinstance(record.msg, basestring):
 
@@ -224,6 +236,9 @@ python early:
         mas_logging.MASLogFormatter._original_format = mas_logging.MASLogFormatter.format
 
         def _spanish_format_mas(self, record):
+
+            if not _log_is_spanish():
+                return mas_logging.MASLogFormatter._original_format(self, record)
 
             if isinstance(record.msg, basestring):
 

@@ -4400,7 +4400,7 @@ init 10 python:
 
         def _spanish_mas_play_song(song, fadein=0.0, loop=True, set_per=False, fadeout=0.0, if_changed=False):
             # Only redirect when playing Your Reality as a one-shot (piano event)
-            if song == store.songs.FP_YOURE_REAL and not loop:
+            if _preferences.language == "spanish" and song == store.songs.FP_YOURE_REAL and not loop:
                 song = "tl/spanish/bgm/credits.ogg"
             return store._original_mas_play_song(song, fadein=fadein, loop=loop, set_per=set_per, fadeout=fadeout, if_changed=if_changed)
 

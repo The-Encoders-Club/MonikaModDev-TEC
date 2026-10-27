@@ -124,6 +124,12 @@ translate spanish strings:
 
 init 10 python in mas_calendar:
 
+    # What this file replaces, to put it back at the end when the game is not in spanish
+    import store
+    _original_names = dict(vars(store.mas_calendar))
+    _original_month_names = getattr(getattr(store, "MASCalendar", None), "MONTH_NAMES", None)
+    _original_day_names = getattr(getattr(store, "MASCalendar", None), "DAY_NAMES", None)
+
     SPANISH_MONTH_NAMES = [
         "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
         "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
@@ -221,3 +227,13 @@ init 10 python in mas_calendar:
             ),
             datetime.date.today() - _date
         )
+
+    # In any other language the calendar goes back to the original names and date formats
+    if store._preferences.language != "spanish":
+        for _name, _value in _original_names.items():
+            if _name not in ("_original_names", "_original_month_names", "_original_day_names"):
+                setattr(store.mas_calendar, _name, _value)
+
+        if hasattr(store, "MASCalendar"):
+            store.MASCalendar.MONTH_NAMES = _original_month_names
+            store.MASCalendar.DAY_NAMES = _original_day_names

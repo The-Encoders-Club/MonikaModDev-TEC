@@ -38,11 +38,22 @@ default preferences.afm_time = 15
 default preferences.music_volume = 0.75
 default preferences.sfx_volume = 0.75
 
-define config.default_language = "spanish"
-
 init -990 python:
-    if _preferences.language != "spanish":
-        _preferences.language = "spanish"
+    # The game is in spanish, except on Android when the device is in another language
+    _game_language = "spanish"
+    if renpy.android:
+        try:
+            from jnius import autoclass
+            if autoclass("java.util.Locale").getDefault().getLanguage().lower() != "es":
+                _game_language = None
+        except Exception:
+            pass
+
+    # The engine copies this to the preferences on the very first start, so it has to follow the language too
+    config.default_language = _game_language
+
+    if _preferences.language != _game_language:
+        _preferences.language = _game_language
 
 
 

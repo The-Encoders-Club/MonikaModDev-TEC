@@ -157,7 +157,7 @@ init 5 python:
         if not cat or not isinstance(cat, basestring):
             return cat
 
-        curr_lang = getattr(_preferences, "language", None) or renpy.translation.get_language()
+        curr_lang = getattr(_preferences, "language", None)
         if curr_lang == "spanish":
             cat_key = cat.strip().lower()
 
