@@ -1308,3 +1308,374 @@ init python:
             store.mas_clearNotifs()
             if hasattr(store.mas_windowutils, "win32gui") and hasattr(__tip, "classAtom"):
                 store.mas_windowutils.win32gui.UnregisterClass(__tip.classAtom, __tip.hinst)
+
+    #START: Scheduled notifications (Android only, these do nothing on PC)
+    #Max days in advance a holiday notification is scheduled
+    MAS_HOLIDAY_NOTIF_WINDOW = datetime.timedelta(days=30)
+
+    #Farewell label -> notification data
+    mas_farewell_notif_db = dict()
+
+    #Holiday id -> notification data
+    mas_holiday_notif_db = dict()
+
+    def mas_register_farewell_notification(
+        farewell_label,
+        messages,
+        delay_seconds,
+        is_interactive=False,
+        image_path=None,
+        followup_messages=None,
+        followup_delay_seconds=0,
+        alarm=False
+    ):
+        """
+        Registers a notification sent some time after the player leaves with a farewell (Android only)
+
+        IN:
+            farewell_label - eventlabel of the farewell
+            messages - list of messages (one is picked at random), or a dict of affection level -> list of messages.
+                Affection levels: "broken", "distressed", "upset", "normal", "happy", "affectionate", "enamored", "love".
+                Missing levels use "normal".
+                Can also be a function that returns any of these (called when the notification is scheduled)
+            delay_seconds - seconds after the farewell until the notification is shown,
+                or a function that returns them (called when the player leaves)
+            is_interactive - whether the notification has a Reply button
+                (Default: False)
+            image_path - optional avatar image, relative to the Monika After Story folder
+                (Default: None)
+            followup_messages - messages sent after the player replies, if interactive
+                (Default: None)
+            followup_delay_seconds - seconds between the reply and each follow-up
+                (Default: 0)
+            alarm - whether to show it as an alarm, so the system doesn't silence it while the phone sleeps.
+                Use it for long absences (e.g. sleep, work)
+                (Default: False)
+        """
+        mas_farewell_notif_db[farewell_label] = {
+            "messages": messages,
+            "delay_seconds": delay_seconds,
+            "is_interactive": is_interactive,
+            "image_path": image_path,
+            "followup_messages": followup_messages,
+            "followup_delay_seconds": followup_delay_seconds,
+            "alarm": alarm,
+        }
+
+    def mas_register_holiday_notification(
+        event_id,
+        messages,
+        month=None,
+        day=None,
+        hour=9,
+        minute=0,
+        date_func=None,
+        is_interactive=False,
+        image_path=None,
+        followup_messages=None,
+        followup_delay_seconds=0,
+        alarm=False,
+        allow_today=False
+    ):
+        """
+        Registers a notification sent on a specific date (Android only)
+        It's only sent if the player hasn't opened MAS that day before the notification time
+
+        IN:
+            event_id - unique id for this holiday
+            messages - list of messages (one is picked at random), or a dict of affection level -> list of messages.
+                Missing levels use "normal".
+                Can also be a function that returns any of these (called when the notification is scheduled)
+            month - month of the holiday (ignored if date_func is given)
+                (Default: None)
+            day - day of the holiday (ignored if date_func is given)
+                (Default: None)
+            hour - hour the notification is shown
+                (Default: 9)
+            minute - minute the notification is shown
+                (Default: 0)
+            date_func - function that returns the next date of the holiday (datetime.date or datetime.datetime),
+                for holidays that depend on the player (e.g. birthdays, anniversaries). Can return None to skip it
+                (Default: None)
+            is_interactive - whether the notification has a Reply button
+                (Default: False)
+            image_path - optional avatar image, relative to the Monika After Story folder
+                (Default: None)
+            followup_messages - messages sent after the player replies, if interactive
+                (Default: None)
+            followup_delay_seconds - seconds between the reply and each follow-up
+                (Default: 0)
+            alarm - whether to show it as an alarm, so the system doesn't silence it while the phone sleeps
+                (Default: False)
+            allow_today - whether it can be scheduled for today, even though the player already opened MAS.
+                Meant for testing
+                (Default: False)
+        """
+        mas_holiday_notif_db[event_id] = {
+            "messages": messages,
+            "month": month,
+            "day": day,
+            "hour": hour,
+            "minute": minute,
+            "date_func": date_func,
+            "is_interactive": is_interactive,
+            "image_path": image_path,
+            "followup_messages": followup_messages,
+            "followup_delay_seconds": followup_delay_seconds,
+            "alarm": alarm,
+            "allow_today": allow_today,
+        }
+
+    def _mas_getNotifAffKey():
+        """
+        Gets the affection level key used by notification messages
+
+        OUT:
+            affection level key
+        """
+        if mas_isMoniBroken():
+            return "broken"
+        elif mas_isMoniDis():
+            return "distressed"
+        elif mas_isMoniUpset():
+            return "upset"
+        elif mas_isMoniHappy():
+            return "happy"
+        elif mas_isMoniAff():
+            return "affectionate"
+        elif mas_isMoniEnamored():
+            return "enamored"
+        elif mas_isMoniLove():
+            return "love"
+        return "normal"
+
+    def _mas_pickNotifMessage(messages):
+        """
+        Picks a notification message
+
+        IN:
+            messages - list of messages, a dict of affection level -> list of messages,
+                or a function that returns any of these
+
+        OUT:
+            the substituted message, or None if there are none for the current affection
+        """
+        if callable(messages):
+            try:
+                messages = messages()
+            except Exception as e:
+                mas_utils.mas_log.error("Notification messages function failed: {}".format(e))
+                return None
+
+        #NOTE: not isinstance(messages, dict), in Ren'Py dict is RevertableDict and a plain dict wouldn't match
+        if hasattr(messages, "get"):
+            messages = messages.get(_mas_getNotifAffKey()) or messages.get("normal")
+
+        if not messages:
+            return None
+
+        return renpy.substitute(renpy.random.choice(messages))
+
+    def _mas_getNotifTag(base_tag, alarm):
+        """
+        Gets the job tag for a scheduled notification
+
+        IN:
+            base_tag - tag without the alarm suffix
+            alarm - whether it's an alarm notification
+
+        OUT:
+            the job tag
+        """
+        if alarm:
+            return base_tag + mas_windowutils.ANDROID_TAG_ALARM_SUFFIX
+        return base_tag
+
+    def _mas_getNextHolidayDT(holiday_data, now):
+        """
+        Gets when the next notification for a holiday should be shown
+
+        IN:
+            holiday_data - holiday notification data
+            now - current datetime
+
+        OUT:
+            datetime of the notification, or None if there isn't a valid one
+        """
+        hour = holiday_data["hour"]
+        minute = holiday_data["minute"]
+
+        if holiday_data["date_func"] is not None:
+            try:
+                next_date = holiday_data["date_func"]()
+            except Exception as e:
+                mas_utils.mas_log.error("Holiday notification date_func failed: {}".format(e))
+                return None
+
+            if next_date is None:
+                return None
+
+            #A datetime has a time, a date doesn't
+            if hasattr(next_date, "hour"):
+                return next_date
+
+            return datetime.datetime.combine(next_date, datetime.time(hour, minute))
+
+        month = holiday_data["month"]
+        day = holiday_data["day"]
+        if month is None or day is None:
+            return None
+
+        #Look up to 4 years ahead, so Feb 29 works too
+        for year in range(now.year, now.year + 5):
+            try:
+                notif_dt = datetime.datetime(year, month, day, hour, minute)
+            except ValueError:
+                continue
+
+            if notif_dt > now:
+                return notif_dt
+
+        return None
+
+    def _mas_scheduleHolidayNotifs():
+        """
+        Schedules the notifications of the holidays coming up in the next MAS_HOLIDAY_NOTIF_WINDOW,
+        and cancels the ones that are no longer registered.
+        Today's holidays are skipped, since the player already opened MAS today
+        """
+        now = datetime.datetime.now()
+        today = now.date()
+        scheduled = mas_windowutils._androidLoadScheduledHolidays()
+        wanted_tags = set()
+
+        for event_id, holiday_data in mas_holiday_notif_db.iteritems():
+            tag = _mas_getNotifTag(
+                mas_windowutils.ANDROID_TAG_HOLIDAY_PREFIX + event_id,
+                holiday_data["alarm"]
+            )
+            notif_dt = _mas_getNextHolidayDT(holiday_data, now)
+
+            if (
+                notif_dt is None
+                or notif_dt <= now
+                or (notif_dt.date() == today and not holiday_data["allow_today"])
+                or notif_dt - now > MAS_HOLIDAY_NOTIF_WINDOW
+            ):
+                continue
+
+            body = _mas_pickNotifMessage(holiday_data["messages"])
+            if body is None:
+                continue
+
+            if mas_windowutils._androidScheduleNotif(
+                renpy.substitute("[m_name]"),
+                body,
+                (notif_dt - now).total_seconds(),
+                tag,
+                is_interactive=holiday_data["is_interactive"],
+                image_path=holiday_data["image_path"],
+                followup_messages=holiday_data["followup_messages"],
+                followup_delay=holiday_data["followup_delay_seconds"]
+            ):
+                scheduled[tag] = notif_dt.date().isoformat()
+                wanted_tags.add(tag)
+
+        #Cancel the holidays we no longer want (unregistered, moved or out of range)
+        for tag in list(scheduled.keys()):
+            if tag not in wanted_tags:
+                mas_windowutils._androidCancelNotif(tag)
+                scheduled.pop(tag)
+
+        mas_windowutils._androidSaveScheduledHolidays(scheduled)
+
+    def _mas_cancelHolidayNotifs(today_only=False):
+        """
+        Cancels the scheduled holiday notifications
+
+        IN:
+            today_only - if True, only cancels the ones for today (or earlier)
+                (Default: False)
+        """
+        today = datetime.date.today().isoformat()
+        scheduled = mas_windowutils._androidLoadScheduledHolidays()
+
+        for tag, date_str in list(scheduled.items()):
+            if not today_only or date_str <= today:
+                mas_windowutils._androidCancelNotif(tag)
+                scheduled.pop(tag)
+
+        mas_windowutils._androidSaveScheduledHolidays(scheduled)
+
+    def _mas_cancelFarewellNotifs():
+        """
+        Cancels the pending farewell notification (and its follow-ups), if any
+        """
+        mas_windowutils._androidCancelNotif(mas_windowutils.ANDROID_TAG_FAREWELL)
+        mas_windowutils._androidCancelNotif(
+            _mas_getNotifTag(mas_windowutils.ANDROID_TAG_FAREWELL, True)
+        )
+
+    def mas_onGameOpenNotifs():
+        """
+        Runs when MAS opens (Android only):
+            - cancels the pending farewell notification, since the player is back
+            - cancels today's holiday notifications, since the player already opened MAS today
+            - schedules the upcoming holidays
+        """
+        if not renpy.android:
+            return
+
+        mas_windowutils._androidSyncSettings()
+        _mas_cancelFarewellNotifs()
+
+        if persistent._mas_enable_notifications:
+            _mas_cancelHolidayNotifs(today_only=True)
+            _mas_scheduleHolidayNotifs()
+
+        else:
+            _mas_cancelHolidayNotifs()
+
+    def mas_onFarewellNotifs(farewell_label):
+        """
+        Runs when the player leaves with a farewell (Android only):
+            - schedules the notification registered for that farewell, if any
+            - schedules the upcoming holidays
+
+        IN:
+            farewell_label - eventlabel of the farewell the player used
+        """
+        if not renpy.android:
+            return
+
+        mas_windowutils._androidSyncSettings()
+        _mas_cancelFarewellNotifs()
+
+        if not persistent._mas_enable_notifications:
+            _mas_cancelHolidayNotifs()
+            return
+
+        farewell_data = mas_farewell_notif_db.get(farewell_label)
+        if farewell_data is not None:
+            delay = farewell_data["delay_seconds"]
+            if callable(delay):
+                try:
+                    delay = delay()
+                except Exception as e:
+                    mas_utils.mas_log.error("Farewell notification delay failed: {}".format(e))
+                    delay = None
+
+            body = _mas_pickNotifMessage(farewell_data["messages"])
+            if delay is not None and delay > 0 and body is not None:
+                mas_windowutils._androidScheduleNotif(
+                    renpy.substitute("[m_name]"),
+                    body,
+                    delay,
+                    _mas_getNotifTag(mas_windowutils.ANDROID_TAG_FAREWELL, farewell_data["alarm"]),
+                    is_interactive=farewell_data["is_interactive"],
+                    image_path=farewell_data["image_path"],
+                    followup_messages=farewell_data["followup_messages"],
+                    followup_delay=farewell_data["followup_delay_seconds"]
+                )
+
+        _mas_scheduleHolidayNotifs()
