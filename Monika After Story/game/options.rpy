@@ -132,22 +132,23 @@ init python:
     #build.archive(build.name, "all")
 
     #Add the pictures necessary for the scrollable menu
-    build.classify("game/gui/**",build.name)
+    build.classify("game/gui/**", "all")
 
     ## These files get put into your data file
-    build.classify("game/mod_assets/**",build.name)
-    #build.classify("game/**.rpy",build.name) #Optional line to include plaintext scripts
-    build.classify("game/*.rpyc",build.name) #Serialized scripts must be included
-    build.classify("game/dev/*.*",None) #But not the dev folder
+    build.classify("game/mod_assets/**", "all")
+    #build.classify("game/**.rpy", "all") #Optional line to include plaintext scripts
+    build.classify("game/*.rpyc", "all") #Serialized scripts must be included
+    build.classify("game/*.rpyb", "all") #Monolithic unified script bundle (<0.8s startup)
+    build.classify("game/dev/**", None) #But not the dev folder
     build.classify("game/tl/**/dev/**", None)
     build.classify("game/tl/**.rpy", None) # Exclude uncompiled translation scripts
-    build.classify("game/tl/**", build.name)
-    build.classify("README.html",build.name) #Included help file for mod installation
-    build.classify("game/python-packages/**",build.name)#Additional python pacakges
-    build.classify("CustomIcon**.**",build.name)
+    build.classify("game/tl/**", "all")
+    build.classify("README.html", "all") #Included help file for mod installation
+    build.classify("game/python-packages/**", "all")#Additional python packages
+    build.classify("game/movies-info.mms", "all")
+    build.classify("CustomIcon**.**", "all")
 
-
-    build.package(build.directory_name + "Mod",'zip',build.name,description='DDLC Compatible Mod')
+    build.package(build.directory_name + "Mod", 'zip', build.name, description='DDLC Compatible Mod')
 
     build.classify('**~', None)
     build.classify('**.bak', None)
@@ -165,6 +166,13 @@ init python:
     build.classify('**.rpa',None)
     build.classify("game/mod_assets/api_keys.json", None)
     build.classify("**.pem", None)
+    build.classify("game/submods/**", None)
+    build.classify("log/**", None)
+    build.classify("game/masrun", None)
+    build.classify("game/firstrun", None)
+    build.classify("**.keystore", None)
+    build.classify("COPYRIGHT.txt", None)
+    build.classify("config.json", None)
 
     ## Files matching documentation patterns are duplicated in a mac app build,
     ## so they appear in both the app and the zip file.
