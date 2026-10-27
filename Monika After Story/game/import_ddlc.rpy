@@ -66,6 +66,10 @@ label import_ddlc_persistent:
                 rv = "~/RenPy/"
                 check_path = os.path.expanduser(rv)
 
+        elif renpy.android:
+            # players copy the DDLC folder with its persistent into the saves folder
+            check_path = config.savedir + "/"
+
         else:
             rv = "~/.renpy/"
             check_path = os.path.expanduser(rv)
