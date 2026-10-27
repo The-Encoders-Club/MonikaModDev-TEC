@@ -333,6 +333,8 @@ label autoload:
         store.mas_dockstat.setMoniSize(persistent.sessions["total_playtime"])
         # finally lets run actions that needed to be run
         mas_runDelayedActions(MAS_FC_START)
+        # the player is back, handle scheduled notifications
+        mas_onGameOpenNotifs()
         # Start predict idle sprites
         renpy.start_predict("monika idle")
 

@@ -3171,6 +3171,7 @@ label call_next_event:
             if "quit" in ret_items:
                 $ persistent.closed_self = True #Monika happily closes herself
                 $ mas_clearNotifs()
+                $ mas_onFarewellNotifs(_ev_list_item.evl)
                 jump _quit
 
             # Force idle exp
