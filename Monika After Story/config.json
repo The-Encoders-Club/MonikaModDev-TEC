@@ -1,0 +1,12 @@
+{
+    "mas_android_frequency_index": 2, 
+    "mas_android_calendar_events": true, 
+    "mas_android_return_reminders": true, 
+    "mas_android_notif_vibration": true, 
+    "mas_android_reminder_index": 2, 
+    "mas_android_apps_reactions": false, 
+    "_mas_pip_enabled": false, 
+    "mas_android_notif_sound": true, 
+    "mas_android_notif_enabled": true, 
+    "mas_android_range_index": 2
+}

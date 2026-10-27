@@ -10,23 +10,11 @@ errors.txt
 firstrun
 *.chr
 *.rpa
-*.rpa
-Monika After Story/game/audio.rpa
 *.save
 Monika After Story/game/saves/persistent
 Monika After Story/IPGuidelines.md
-*.rpa
-*.rpa
-Monika After Story/game/screens.rpyc
 Monika After Story/old_persistent.txt
 Monika After Story/merged_persistent.txt
-Monika After Story/game/screens.rpyc
-Monika After Story/project.json
-*.chr
-*.rpyc
-Monika After Story/project.json
-Monika After Story/characters/monika.chr
-*.rpyc
 Monika After Story/project.json
 .DS_Store
 Monika After Story/.DS_Store
@@ -47,3 +35,56 @@ Monika After Story/log/
 masrun
 Monika_After_Story-*-dists/
 Monika_After_Story-0.12.19-dists/
+
+*.keystore
+Monika After Story/*.keystore
+
+Monika After Story/game/bgm/
+Monika After Story/game/sfx/
+Monika After Story/game/images/
+Monika After Story/game/gui/bar/
+Monika After Story/game/gui/font/
+Monika After Story/game/gui/mouse/
+Monika After Story/game/gui/phone/
+Monika After Story/game/gui/poemgame/
+Monika After Story/game/gui/scrollbar/
+Monika After Story/game/gui/sfx/
+Monika After Story/game/gui/slider/
+Monika After Story/game/gui/blood_drop.png
+Monika After Story/game/gui/ctc.png
+Monika After Story/game/gui/end.png
+Monika After Story/game/gui/frame.png
+Monika After Story/game/gui/logo.png
+Monika After Story/game/gui/menu_art_*.png
+Monika After Story/game/gui/menu_bg.png
+Monika After Story/game/gui/menu_bg_m.png
+Monika After Story/game/gui/menu_particle.png
+Monika After Story/game/gui/namebox.png
+Monika After Story/game/gui/notify.png
+Monika After Story/game/gui/nvl.png
+Monika After Story/game/gui/poem_dismiss.png
+Monika After Story/game/gui/skip.png
+Monika After Story/game/gui/textbox.png
+Monika After Story/game/gui/textbox_monika.png
+Monika After Story/game/gui/window_icon.png
+Monika After Story/game/gui/button/check_foreground.png
+Monika After Story/game/gui/button/check_selected_foreground.png
+Monika After Story/game/gui/button/choice_hover_background.png
+Monika After Story/game/gui/button/choice_idle_background.png
+Monika After Story/game/gui/button/hover_background.png
+Monika After Story/game/gui/button/idle_background.png
+Monika After Story/game/gui/button/quick_hover_background.png
+Monika After Story/game/gui/button/quick_idle_background.png
+Monika After Story/game/gui/button/radio_foreground.png
+Monika After Story/game/gui/button/radio_selected_foreground.png
+Monika After Story/game/gui/button/slot_hover_background.png
+Monika After Story/game/gui/button/slot_idle_background.png
+Monika After Story/game/gui/overlay/confirm.png
+Monika After Story/game/gui/overlay/confirm_glitch.png
+Monika After Story/game/gui/overlay/confirm_glitch2.png
+Monika After Story/game/gui/overlay/game_menu.png
+Monika After Story/game/gui/overlay/main_menu.png
+Monika After Story/game/hxppy thxughts.png
+Monika After Story/game/CAN YOU HEAR ME.txt
+Monika After Story/game/iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii.txt
+Monika After Story/game/poemwords.txt
