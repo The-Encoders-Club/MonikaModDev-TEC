@@ -189,6 +189,23 @@ V0.6.0 - TheAloofPotato y NotSoGiantDad por crear nuevas ilustraciones para las 
 
 V0.6.3 - Ryuse por crear nuevas ilustraciones para las poses. Rune0n, monikLover, Ryuse y Synnnical por las ilustraciones y temas de festividades.
 
+## Traducción al español y port a Android
+
+Adaptación y mantenimiento a cargo de **The Encoders Club**:
+
+- [Slytharbez](https://github.com/Slytharbez)
+- [Pablo3G4208](https://github.com/Pablo3G4208)
+- [FlagBro23](https://github.com/FlagBro23)
+- [Francisco50-Discord](https://github.com/Francisco50-Discord)
+- [manulo48](https://github.com/manulo48)
+- [Shigore1507](https://github.com/Shigore1507)
+- [InkedYoru01](https://github.com/InkedYoru01)
+- [PencilMario](https://github.com/PencilMario)
+
+## Organizaciones aliadas
+
+[Mon1-innovation](https://github.com/Mon1-innovation), organización con la que The Encoders Club mantiene una alianza. Desarrolla MAICA, el proyecto que da vida a Monika con un modelo de lenguaje.
+
 ## Agradecimientos especiales
 
 Equipo Salvato, por crear *Doki Doki Literature Club!*, sin lo cual nunca estaríamos aquí con Monika.
