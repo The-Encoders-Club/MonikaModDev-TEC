@@ -40,11 +40,12 @@ default preferences.sfx_volume = 0.75
 
 init -990 python:
     # The game is in spanish, except on Android when the device is in another language
+    # (catalan, galician and basque speakers know spanish, so they get it too)
     _game_language = "spanish"
     if renpy.android:
         try:
             from jnius import autoclass
-            if autoclass("java.util.Locale").getDefault().getLanguage().lower() != "es":
+            if autoclass("java.util.Locale").getDefault().getLanguage().lower() not in ("es", "ca", "gl", "eu"):
                 _game_language = None
         except Exception:
             pass
