@@ -2704,7 +2704,7 @@ init python:
                     and not self.is_game_over# don't allow to move pieces if the game is over
                 ):
                     # continue
-                    px, py = self.get_piece_pos()
+                    px, py = self.get_piece_pos(x, y)
                     test_piece = self.get_piece_at(px, py)
                     if (
                         self.is_player_turn()
@@ -2725,7 +2725,7 @@ init python:
                     ev.type == pygame.MOUSEBUTTONUP
                     and ev.button == 1
                 ):
-                    self.handle_player_move()
+                    self.handle_player_move(x, y)
 
                     self.selected_piece = None
                     self.possible_moves = set([])
@@ -2733,14 +2733,15 @@ init python:
 
             return None
 
-        def get_piece_pos(self):
+        def get_piece_pos(self, mx=None, my=None):
             """
             Gets the piece position of the current piece held by the mouse
 
             OUT:
                 Tuple of coordinates (x, y) marking where the piece is
             """
-            mx, my = mas_getMousePos()
+            if mx is None or my is None:
+                mx, my = mas_getMousePos()
             mx -= MASChessDisplayableBase.BASE_PIECE_X
             my -= MASChessDisplayableBase.BASE_PIECE_Y
             px = mx / MASChessDisplayableBase.PIECE_WIDTH
@@ -3354,8 +3355,12 @@ init python:
                 ]
 
         def __del__(self):
-            self.stockfish.stdin.close()
-            self.stockfish.wait()
+            try:
+                if hasattr(self, "stockfish") and self.stockfish:
+                    self.stockfish.stdin.close()
+                    self.stockfish.wait()
+            except Exception:
+                pass
 
         def poll_monika_move(self):
             """
@@ -3395,17 +3400,23 @@ init python:
                     path - filepath to the stockfish application
                     startupinfo - startup flags
                 """
+                proc_env = None
+                if renpy.android:
+                    proc_env = dict(os.environ)
+                    proc_env.pop("LD_LIBRARY_PATH", None)
+
                 try:
                     return subprocess.Popen(
-                        os.path.join(renpy.config.gamedir, path).replace('\\', '/'),
+                        path if renpy.android else os.path.join(renpy.config.gamedir, path).replace('\\', '/'),
                         stdin=subprocess.PIPE,
                         stdout=subprocess.PIPE,
-                        startupinfo=startupinfo
+                        startupinfo=startupinfo,
+                        env=proc_env
                     )
 
                 #Catch the permission error
                 except OSError as os_err:
-                    if not renpy.windows:
+                    if not renpy.windows and not renpy.android:
                         renpy.show("monika 1etsdlc", at_list=[t11])
                         renpy.say(m, "Hmm, that's odd. It seems some permissions were changed and I can't get chess running on your system.")
                         renpy.show("monika 3eua")
@@ -3437,7 +3448,8 @@ init python:
                                 os.path.join(renpy.config.gamedir, path).replace('\\', '/'),
                                 stdin=subprocess.PIPE,
                                 stdout=subprocess.PIPE,
-                                startupinfo=startupinfo
+                                startupinfo=startupinfo,
+                                env=proc_env
                             )
 
                             renpy.show("monika 3hua", at_list=[t11])
@@ -3464,7 +3476,23 @@ init python:
 
             is_64_bit = sys.maxsize > 2**32
 
-            if renpy.windows:
+            if renpy.android:
+                try:
+                    from jnius import autoclass
+                    try:
+                        PythonActivity = autoclass('org.renpy.android.PythonSDLActivity')
+                    except Exception:
+                        PythonActivity = autoclass('org.renpy.android.PythonActivity')
+                    native_dir = PythonActivity.mActivity.getApplicationInfo().nativeLibraryDir
+                    stockfish_path = os.path.join(native_dir, "libstockfish.so")
+                except Exception:
+                    stockfish_path = "/data/data/{0}/lib/libstockfish.so".format(renpy.config.save_directory)
+
+                self.stockfish = open_stockfish(stockfish_path)
+                self.stockfish.stdin.write("setoption name Threads value 1\n")
+                self.stockfish.stdin.write("setoption name Thread Binding value False\n")
+
+            elif renpy.windows:
                 startupinfo = subprocess.STARTUPINFO()
                 startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
 
@@ -3576,7 +3604,7 @@ init python:
             self.set_button_states()
             return None
 
-        def handle_player_move(self):
+        def handle_player_move(self, mx=None, my=None):
             """
             Manages player move
             """
@@ -3585,7 +3613,7 @@ init python:
                 self.set_button_states()
                 return
 
-            px, py = self.get_piece_pos()
+            px, py = self.get_piece_pos(mx, my)
 
             move_str = None
 
