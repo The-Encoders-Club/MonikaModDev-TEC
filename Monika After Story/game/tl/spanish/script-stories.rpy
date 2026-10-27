@@ -916,7 +916,7 @@ translate spanish mas_story_genie_regret_e6f89ce6:
 translate spanish mas_story_genie_regret_909d32ba:
 
     # m 1eua "But[placeholder] you're here with me now."
-    m 1eua "Pero[placeholder] ahora estás aquí conmigo."
+    m 1eua "Pero[placeholder!t] ahora estás aquí conmigo."
 
 # game/script-stories.rpy:678
 translate spanish mas_story_genie_regret_0dd0d8b6:

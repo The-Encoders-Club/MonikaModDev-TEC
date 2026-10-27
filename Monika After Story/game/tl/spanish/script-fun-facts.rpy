@@ -1916,7 +1916,7 @@ translate spanish strings:
 
     # game/script-fun-facts.rpy:719
     old "But make sure you keep up with your "
-    new "Pero asegúrate de mantenerte al día con "
+    new "Pero asegúrate de pasar tiempo con "
 
     # game/script-fun-facts.rpy:722
     old "family and friends too, okay?"
@@ -1929,6 +1929,18 @@ translate spanish strings:
     # game/script-fun-facts.rpy:728
     old "friends too, okay?"
     new "tus amigos, ¿de acuerdo?"
+
+    # game/script-fun-facts.rpy:722
+    old "But make sure you keep up with your family and friends too, okay?"
+    new "Pero asegúrate de pasar tiempo con tu familia y amigos, ¿de acuerdo?"
+
+    # game/script-fun-facts.rpy:722
+    old "But make sure you keep up with your family too, okay?"
+    new "Pero asegúrate de pasar tiempo con tu familia, ¿de acuerdo?"
+
+    # game/script-fun-facts.rpy:722
+    old "But make sure you keep up with your friends too, okay?"
+    new "Pero asegúrate de pasar tiempo con tus amigos, ¿de acuerdo?"
 
     # game/script-fun-facts.rpy:731
     old "Just be sure you find some people to talk to in your reality too, okay?"

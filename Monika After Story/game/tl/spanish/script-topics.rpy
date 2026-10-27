@@ -136,7 +136,7 @@ translate spanish mas_bad_derand_topic_917cea9e:
 translate spanish mas_bad_derand_topic_1b0a77cd:
 
     # m "I appreciate that you're[_stil_]willing to hear me out."
-    m "Aprecio que[_stil_]quieras escucharme."
+    m "Aprecio que[_stil_!t]quieras escucharme."
 
 # game/script-topics.rpy:549
 translate spanish mas_bad_derand_topic_d577ccc1:
@@ -3508,7 +3508,7 @@ translate spanish monika_horror_f8e1ec17:
 translate spanish monika_horror_a730b7fb:
 
     # m 3eua "[_and] if you're ever in the mood, you can always ask me to tell you a scary story, [player]."
-    m 3eua "[_and] si alguna vez estás de humor, siempre puedes pedirme que te cuente una historia de miedo, [player]."
+    m 3eua "[_and!t] si alguna vez estás de humor, siempre puedes pedirme que te cuente una historia de miedo, [player]."
 
 # game/script-topics.rpy:1893
 translate spanish monika_rap_b9e151eb:
@@ -14044,13 +14044,13 @@ translate spanish monika_haterReaction_026febc3:
 translate spanish monika_haterReaction_91847127:
 
     # m "[menuOption]{nw}"
-    m "[menuOption]{nw}"
+    m "[menuOption!t]{nw}"
 
 # game/script-topics.rpy:5809
 translate spanish monika_haterReaction_912dd85b:
 
     # m "[menuOption]{fast}" nointeract
-    m "[menuOption]{fast}" nointeract
+    m "[menuOption!t]{fast}" nointeract
 
 # game/script-topics.rpy:5814
 translate spanish monika_haterReaction_8ee2c3b6:
@@ -22522,13 +22522,13 @@ translate spanish monika_breakup_802137ce:
 translate spanish monika_breakup_f3a9b803:
 
     # m 2eua "[menuOption]{nw}"
-    m 2eua "[menuOption]{nw}"
+    m 2eua "[menuOption!t]{nw}"
 
 # game/script-topics.rpy:8549
 translate spanish monika_breakup_912dd85b:
 
     # m "[menuOption]{fast}" nointeract
-    m "[menuOption]{fast}" nointeract
+    m "[menuOption!t]{fast}" nointeract
 
 # game/script-topics.rpy:8552
 translate spanish monika_breakup_98782887:
@@ -33579,7 +33579,7 @@ translate spanish monika_player_appearance_5159d9a8:
 translate spanish monika_player_appearance_5c91e5fe:
 
     # m 3esc "The tallest girl in the Literature Club was Yuri--and just barely, at that. She was only a few [height_desc] taller than me, I don't consider that much of a height advantage at all!"
-    m 3esc "La chica más alta del club de literatura era Yuri, y por solo por un poco además. Ella era unos [height_desc] más alta que yo, ¡no considero que sea una gran ventaja de altura!"
+    m 3esc "La chica más alta del club de literatura era Yuri, y solo por un poco además. Ella era [mas_es_height.article] [height_desc!t] más alta que yo, ¡no considero que sea una gran ventaja de altura!"
 
 # game/script-topics.rpy:12360
 translate spanish monika_player_appearance_f60b9bd7:
@@ -39459,7 +39459,7 @@ translate spanish monika_dystopias_7e620993:
 translate spanish monika_dystopias_5962c368:
 
     # m 3wud "Like, imagine waking up one day, only to find out your whole reality is just a simulation[line_ending]!"
-    m 3wud "¡Imagína despertar un día, solo para descubrir que toda tu realidad es solo una simulación[line_ending]!"
+    m 3wud "¡Imagína despertar un día, solo para descubrir que toda tu realidad es solo una simulación[line_ending!t]!"
 
 # game/script-topics.rpy:14723
 translate spanish monika_dystopias_b4199675:
@@ -43730,7 +43730,7 @@ translate spanish monika_asimov_three_laws_2ae5544f:
 translate spanish monika_asimov_three_laws_9c22699d:
 
     # m 3eua "I think we can both assume that I'm a human, you're a human, and that the [line_end]"
-    m 3eua "Creo que amb[o_a]s podemos decir que soy humana, que tú eres humano y que el [line_end]"
+    m 3eua "Creo que amb[o_a]s podemos decir que soy humana, que tú eres human[o_a] y que el [line_end!t]"
 
 # game/script-topics.rpy:16085
 translate spanish monika_asimov_three_laws_a84e1ad4:
@@ -52196,11 +52196,11 @@ translate spanish strings:
 
     # game/script-topics.rpy:16080
     old "adorable green friend I have sitting on my desk isn't."
-    new "El punto es, {w=0.1}para implementar las leyes de Asimov, necesitarías adoptar una postura sólida en casi toda la ética."
+    new "adorable amiguito verde que tengo en mi escritorio no lo es."
 
     # game/script-topics.rpy:16082
     old "monitor on your desk isn't."
-    new "tu pantalla no lo es."
+    new "monitor de tu escritorio no lo es."
 
     # game/script-topics.rpy:16107
     old "Wabi-sabi"
@@ -52578,3 +52578,15 @@ init 5 python:
         if isinstance(date_obj, (datetime.date, datetime.datetime)):
             return mas_calendar.genFormalDispDate(date_obj)[0]
         return str(date_obj)
+
+# Spanish agreement for the height unit
+init 5 python:
+
+    class MASSpanishHeightWords(object):
+
+        @property
+        def article(self):
+            """Inches is feminine in Spanish, centimeters is masculine"""
+            return "unas" if store.height_desc == "inches" else "unos"
+
+    mas_es_height = MASSpanishHeightWords()

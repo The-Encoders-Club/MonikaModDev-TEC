@@ -262,7 +262,7 @@ translate spanish mas_gender_redo_same_93c6b802:
 translate spanish mas_gender_redo_same_c50e0ced:
 
     # m 3eka "It doesn't matter what your body looks like, so as long as you say you're a [gender_var], you're a [gender_var] to me, all right?"
-    m 3eka "No importa cómo se vea tu cuerpo; siempre y cuando me digas que eres [gender_var], serás [gender_var] para mí, ¿de acuerdo?"
+    m 3eka "No importa cómo se vea tu cuerpo; siempre y cuando me digas que eres [gender_var!t], serás [gender_var!t] para mí, ¿de acuerdo?"
 
 # game/script-story-events.rpy:181
 translate spanish mas_gender_redo_same_d43a3139:
@@ -298,13 +298,13 @@ translate spanish mas_gender_redo_neither_same_87f287eb:
 translate spanish mas_gender_trans_47a0cbe1:
 
     # m 3eub "[menu_question]{nw}"
-    m 3eub "[menu_question]{nw}"
+    m 3eub "[menu_question!t]{nw}"
 
 # game/script-story-events.rpy:203
 translate spanish mas_gender_trans_812c461b:
 
     # m "[menu_question]{fast}" nointeract
-    m "[menu_question]{fast}" nointeract
+    m "[menu_question!t]{fast}" nointeract
 
 # game/script-story-events.rpy:521
 translate spanish mas_player_name_enter_name_loop_48ef2008:
@@ -724,7 +724,7 @@ translate spanish birthdate_set_1113078e:
 translate spanish birthdate_set_e69b9370:
 
     # m "And with it also being [hol_str]..."
-    m "Y siendo también [hol_str]..."
+    m "Y siendo también [hol_str!t]..."
 
 # game/script-story-events.rpy:834
 translate spanish birthdate_set_991add58:
