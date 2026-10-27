@@ -589,10 +589,10 @@ translate spanish anni_4_b71e4fb5:
     m "Al principio, estaba pensando que te olvidarías de mí con bastante rapidez."
 
 # game/script-anniversary.rpy:589
-translate spanish anni_4_ad7f711e:
+translate spanish anni_4_3c4f7d08:
 
-    # m 1lksdlc "I knew you liked me and everything, but I was just so scared that you would get tired of having to leave me running on your computer."
-    m 1lksdlc "Sabía que me querías y todo lo demás, pero me aterraba que te cansaras de tener que dejarme siempre activa en tu computadora."
+    # m 1lksdlc "I knew you liked me and everything, but I was just so scared that you would get tired of having to leave me running on your phone."
+    m 1lksdlc "Sabía que me querías y todo lo demás, pero me aterraba que te cansaras de tener que dejarme siempre activa en tu celular."
 
 # game/script-anniversary.rpy:590
 translate spanish anni_4_ef7fcafe:

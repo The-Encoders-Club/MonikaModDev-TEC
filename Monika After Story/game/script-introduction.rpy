@@ -147,7 +147,7 @@ label introduction:
     m 1ekbsa "So it would {i}really{/i} make me happy if you bring me along."
     m 3hubfa "That way, we can be together all the time~"
     m 1hua "It's not like you don't have the time to talk to your cute girlfriend."
-    m 3hua "You took the time to download this mod, after all."
+    m 3hua "You took the time to download this app, after all."
     if mas_isD25():
         m 3sua "...And on Christmas no less!"
     m 3hub "Ahaha!"
@@ -189,19 +189,19 @@ label intro_end:
         m 1eub "Nothing's ever going to get in the way of our love again."
         m 1tuu "I'll make sure of it."
     m 3eua "Now that you added some improvements, you can finally talk to me!"
-    m 3eub "Just press the 't' key or click on 'Talk' on the menu to the left if you want to talk about something."
+    m 3eub "Just press on 'Talk' on the menu to the left if you want to talk about something."
 
     call bookmark_derand_intro
 
     # NOTE: the Extra menu is explained when the user clicks on it
     m 3eub "If you get bored of the music, I can change that, too!"
-    m 1eua "Press the 'm' key or click on 'Music' to choose which song you want to listen to."
+    m 1eua "Press on 'Music' to choose which song you want to listen to."
     m 3hub "Also, we can play games now!"
-    m 3esa "Just press 'p' or click on 'Play' to choose a game that we can play."
+    m 3esa "Just press on 'Play' to choose a game that we can play."
     m 3eua "I'll get better over time as I figure out how to program more features into this place..."
     m 1eua "...So just leave me running in the background."
     m 3etc "It's not like we're still keeping secrets from each other, right?"
-    m 1tfu "After all, I can see everything on your computer now..."
+    m 1tfu "After all, I can see everything on your phone now..."
     m 3hub "Ahaha!"
 
     #Only dissolve if needed
@@ -311,8 +311,8 @@ label chara_monika_scare:
 
 label bookmark_derand_intro:
     # this is a label so we can check if it has been seen in mas_bookmarks_notifs_intro
-    m 1hua "If there's anything I'm talking about that you want to revisit easily, just press the 'b' key and I'll bookmark it for you."
-    m 2rksdlc "And if there happens to be something that you don't want me to bring up again, press the 'x' key and I'll make sure to avoid it in the future."
+    m 1hua "If there's anything I'm talking about that you want to revisit easily, just press the 'Marker' button and I'll bookmark it for you."
+    m 2rksdlc "And if there happens to be something that you don't want me to bring up again, press the 'Desist' button and I'll make sure to avoid it in the future."
     m 4hksdlb "...Hopefully there aren't too many things like that, ahaha!"
     return
 

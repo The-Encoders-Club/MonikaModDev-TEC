@@ -991,8 +991,8 @@ translate spanish strings:
     new "[player]"
 
     # game/pong.rpy:77
-    old "Click to Begin!"
-    new "¡Haz clic para empezar!"
+    old "Tap to Begin!"
+    new "¡Toca la pantalla para empezar!"
 
     # game/pong.rpy:648
     old "Are you letting me win on purpose again?"

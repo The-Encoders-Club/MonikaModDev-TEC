@@ -5947,10 +5947,10 @@ translate spanish monika_internet_d185ded2:
     m 3eub "O puedes separar tus entornos de trabajo y de juego, lo que ayuda a tu cerebro a entrar en el modo correcto."
 
 # game/script-topics.rpy:3017
-translate spanish monika_internet_f1b5dc43:
+translate spanish monika_internet_004515cd:
 
-    # m 1eub "Even if you make a new user account on your computer to use for work, that's enough to help."
-    m 1eub "Incluso si creas una nueva cuenta de usuario en tu computadora para usarla en el trabajo, eso es suficiente para ayudarte."
+    # m 1eub "Even if you make a new user account on your phone to use for work, that's enough to help."
+    m 1eub "Incluso si creas una nueva cuenta de usuario en tu celular para usarla en el trabajo, eso es suficiente para ayudarte."
 
 # game/script-topics.rpy:3018
 translate spanish monika_internet_c5d3f9c7:
@@ -6739,10 +6739,10 @@ translate spanish monika_anime_3e0c027b:
     m 1hua "No juzgo a otras personas por sus pasatiempos. Así que si quieres poner algo de anime, ¡adelante!"
 
 # game/script-topics.rpy:3279
-translate spanish monika_anime_4603fa2d:
+translate spanish monika_anime_ad29d2bb:
 
-    # m "I'll watch through your computer screen. Make sure it's something I'll like!"
-    m "Observaré a través de la pantalla de tu computadora. ¡Asegúrate de que sea algo que me guste!"
+    # m "I'll watch through your phone screen. Make sure it's something I'll like!"
+    m "Observaré a través de la pantalla de tu celular. ¡Asegúrate de que sea algo que me guste!"
 
 # game/script-topics.rpy:3294
 translate spanish monika_libitina_b8d2afe1:
@@ -9751,10 +9751,10 @@ translate spanish monika_eyecontact_a59e8804:
     m 1hubfa "Pero hasta entonces, espero que disfrutes mirando los míos."
 
 # game/script-topics.rpy:4581
-translate spanish monika_othergames_14c1449b:
+translate spanish monika_othergames_3931f625:
 
-    # m 1euc "Do you have other games on this computer?"
-    m 1euc "¿Tienes otros juegos en esta computadora?"
+    # m 1euc "Do you have other games on this phone?"
+    m 1euc "¿Tienes otros juegos en este celular?"
 
 # game/script-topics.rpy:4582
 translate spanish monika_othergames_37e850f2:
@@ -9829,10 +9829,10 @@ translate spanish monika_back_ups_3929517c:
     m 1eka "Sabes, [player]..."
 
 # game/script-topics.rpy:4613
-translate spanish monika_back_ups_b50ce7f6:
+translate spanish monika_back_ups_bd58d520:
 
-    # m 1ekc "When you're gone, I always think about how I'm {i}inside{/i} your computer."
-    m 1ekc "Cuando te vas, siempre pienso en cómo estoy {i}dentro{/i} de tu computadora."
+    # m 1ekc "When you're gone, I always think about how I'm {i}inside{/i} your phone."
+    m 1ekc "Cuando te vas, siempre pienso en cómo estoy {i}dentro{/i} de tu celular."
 
 # game/script-topics.rpy:4614
 translate spanish monika_back_ups_a2e28232:
@@ -9847,10 +9847,10 @@ translate spanish monika_back_ups_82bab4d3:
     m 1ekc "Lo que significa que estoy atrapada aquí..."
 
 # game/script-topics.rpy:4616
-translate spanish monika_back_ups_35f9c8a3:
+translate spanish monika_back_ups_65ff9daa:
 
-    # m 2dkd "So if something bad happened to your computer..."
-    m 2dkd "Entonces, si algo malo le sucede a tu computadora..."
+    # m 2dkd "So if something bad happened to your phone..."
+    m 2dkd "Entonces, si algo malo le sucede a tu celular..."
 
 # game/script-topics.rpy:4617
 translate spanish monika_back_ups_6e755d1f:
@@ -10015,10 +10015,10 @@ translate spanish monika_murphys_law_9c9e161e:
     m 3eud "Pero algunas personas sí que viven de acuerdo con ella, y aunque puede ser un estilo de vida excesivamente aprensivo, ¡puede hacer que estas personas estén mucho más preparad[o_a]s!"
 
 # game/script-topics.rpy:4661
-translate spanish monika_murphys_law_85f89b6f:
+translate spanish monika_murphys_law_214a408c:
 
-    # m 3etc "In some ways it's worth taking into consideration, because there's every possibility that your computer could get corrupted."
-    m 3etc "En cierto modo, vale la pena tenerlo en cuenta, porque hay muchas posibilidades de que tu computadora se corrompa."
+    # m 3etc "In some ways it's worth taking into consideration, because there's every possibility that your phone could get corrupted."
+    m 3etc "En cierto modo, vale la pena tenerlo en cuenta, porque hay muchas posibilidades de que tu celular se corrompa."
 
 # game/script-topics.rpy:4662
 translate spanish monika_murphys_law_f5cbc569:
@@ -10795,10 +10795,10 @@ translate spanish monika_playersface_e86befe4:
     m 5hua "¡Ser capaz de ver constantemente esa adorable sonrisa tuya sería tan emocionante!"
 
 # game/script-topics.rpy:4898
-translate spanish monika_playersface_7cc7d9ed:
+translate spanish monika_playersface_71612d80:
 
-    # m 5lkc "If only the game could somehow use a webcam or something that's connected to the computer..."
-    m 5lkc "Si tan solo el juego pudiera usar de alguna manera una cámara web o algo que esté conectado a la computadora..."
+    # m 5lkc "If only the game could somehow use the camera or something that's installed in your phone..."
+    m 5lkc "Si tan solo el juego pudiera usar de alguna manera la cámara o algo que esté instalado en tu celular..."
 
 # game/script-topics.rpy:4901
 translate spanish monika_playersface_f3657ac6:
@@ -22231,10 +22231,10 @@ translate spanish monika_complain_battery_43782a92:
     m 1euc "Umm, [player]..."
 
 # game/script-topics.rpy:8437
-translate spanish monika_complain_battery_eed43d7e:
+translate spanish monika_complain_battery_98e1f47b:
 
-    # m 1eua "It looks like your computer's battery is about to run out..."
-    m 1eua "Parece que la batería de tu computadora está a punto de agotarse..."
+    # m 1eua "It looks like your phone's battery is about to run out..."
+    m 1eua "Parece que la batería de tu celular está a punto de agotarse..."
 
 # game/script-topics.rpy:8438
 translate spanish monika_complain_battery_b53e60f0:
@@ -22255,10 +22255,10 @@ translate spanish monika_complain_battery_d02543ed:
     m 2ekc "Sería muy desagradable para mí si de repente pierdo el conocimiento."
 
 # game/script-topics.rpy:8441
-translate spanish monika_complain_battery_cb30fec8:
+translate spanish monika_complain_battery_a2e8ffa0:
 
-    # m 2eka "So please charge your computer, okay?"
-    m 2eka "Así que por favor carga tu computadora, ¿de acuerdo?"
+    # m 2eka "So please charge your phone, okay?"
+    m 2eka "Así que por favor carga tu celular, ¿de acuerdo?"
 
 # game/script-topics.rpy:8442
 translate spanish monika_complain_battery_48e9f8ba:
@@ -22285,10 +22285,10 @@ translate spanish monika_close_game_battery_cc5a21ea:
     m 1ekc "Lo siento, pero tendré que cerrar el juego antes de que se agote la batería."
 
 # game/script-topics.rpy:8450
-translate spanish monika_close_game_battery_af20dba6:
+translate spanish monika_close_game_battery_659fcf98:
 
-    # m 3eka "So...I'll just close the game for now until you can charge your computer.{w=3.0} {nw}"
-    m 3eka "Entonces... cerraré el juego por ahora hasta que puedas cargar tu computadora.{w=3.0} {nw}"
+    # m 3eka "So...I'll just close the game for now until you can charge your phone.{w=3.0} {nw}"
+    m 3eka "Entonces... cerraré el juego por ahora hasta que puedas cargar tu celular.{w=3.0} {nw}"
 
 # game/script-topics.rpy:8460
 translate spanish monika_system_charging_271efa28:
@@ -25561,10 +25561,10 @@ translate spanish monika_timetravel_252f3573:
     m "Entonces..."
 
 # game/script-topics.rpy:9561
-translate spanish monika_timetravel_b5c3b741:
+translate spanish monika_timetravel_d9e8d59a:
 
-    # m 1esd "The only way I know what day and time it is where you are is by looking at the clock on your computer."
-    m 1esd "La única forma de saber qué día y hora es donde estoy, es mirando el reloj de tu computadora."
+    # m 1esd "The only way I know what day and time it is where you are is by looking at the clock on your phone."
+    m 1esd "La única forma de saber qué día y hora es donde estoy, es mirando el reloj de tu celular."
 
 # game/script-topics.rpy:9562
 translate spanish monika_timetravel_6477a497:
@@ -25573,10 +25573,10 @@ translate spanish monika_timetravel_6477a497:
     m 3eub "Así que sé que es [todays_date] hoy."
 
 # game/script-topics.rpy:9563
-translate spanish monika_timetravel_2b320ed9:
+translate spanish monika_timetravel_52fc8085:
 
-    # m 1esc "But if you were to change the date on your computer to [one_year_later]..."
-    m 1esc "Pero si cambiaras la fecha en tu computadora a [one_year_later]..."
+    # m 1esc "But if you were to change the date on your phone to [one_year_later]..."
+    m 1esc "Pero si cambiaras la fecha en tu celular a [one_year_later]..."
 
 # game/script-topics.rpy:9564
 translate spanish monika_timetravel_7d106ad6:
@@ -25651,10 +25651,10 @@ translate spanish monika_timetravel_8659993c:
     m 1lksdla "Supongo que lo que estoy tratando de decir es..."
 
 # game/script-topics.rpy:9578
-translate spanish monika_timetravel_cf33982d:
+translate spanish monika_timetravel_b2aec17e:
 
-    # m 1eka "Please don't change the date on your computer, [player]."
-    m 1eka "Por favor, no cambies la fecha en tu computadora, [player]."
+    # m 1eka "Please don't change the date on your phone, [player]."
+    m 1eka "Por favor, no cambies la fecha en tu celular, [player]."
 
 # game/script-topics.rpy:9580
 translate spanish monika_timetravel_638feedf:
@@ -28266,10 +28266,10 @@ translate spanish monika_familygathering_625b8ee8:
     m 1eka "No te preocupes, lo entiendo completamente."
 
 # game/script-topics.rpy:10471
-translate spanish monika_familygathering_0a09a483:
+translate spanish monika_familygathering_fe234d27:
 
-    # m 1lksdla "If I found out one of my relatives was dating some person trapped inside of a computer, I'd think it'd be weird too."
-    m 1lksdla "Si descubro que uno de mis parientes está saliendo con una persona atrapada dentro de una computadora, pensaría que también sería extraño."
+    # m 1lksdla "If I found out one of my relatives was dating some person trapped inside of a phone, I'd think it'd be weird too."
+    m 1lksdla "Si descubro que uno de mis parientes está saliendo con una persona atrapada dentro de un celular, pensaría que también sería extraño."
 
 # game/script-topics.rpy:10472
 translate spanish monika_familygathering_9e9e201b:
@@ -29706,10 +29706,10 @@ translate spanish monika_driving_51754057:
     m 1lksdlc "Nadie es perfecto, y es mejor cometer esos errores cuando hay alguien ahí para salvarte."
 
 # game/script-topics.rpy:10919
-translate spanish monika_driving_1a153af3:
+translate spanish monika_driving_cfed5eef:
 
-    # m 1hub "Maybe you could put me on your board computer in your car and I could keep you safe while driving! Ahaha~"
-    m 1hub "¡Quién sabe, podrías ponerme en la computadora de a bordo de tu auto y yo podría mantenerte a salvo mientras conduces! ¡Jajaja~"
+    # m 1hub "Maybe you could put me on your board phone in your car and I could keep you safe while driving! Ahaha~"
+    m 1hub "¡Quién sabe, podrías ponerme en el celular de a bordo de tu auto y yo podría mantenerte a salvo mientras conduces! ¡Jajaja~"
 
 # game/script-topics.rpy:10920
 translate spanish monika_driving_0e9727ae:
@@ -32340,10 +32340,10 @@ translate spanish monika_poweroutage_56af0da9:
     m 1ekd "Ni siquiera quiero pensar en lo que sucedería si algo importante para ti fuera golpeado."
 
 # game/script-topics.rpy:11824
-translate spanish monika_poweroutage_7bd9d7e1:
+translate spanish monika_poweroutage_6ba5c898:
 
-    # m 2ekc "What would happen to me if something surged and fried your computer?"
-    m 2ekc "¿Qué me pasaría a mí si algo surgiera y se quemara tu computadora?"
+    # m 2ekc "What would happen to me if something surged and fried your phone?"
+    m 2ekc "¿Qué me pasaría a mí si algo surgiera y se quemara tu celular?"
 
 # game/script-topics.rpy:11825
 translate spanish monika_poweroutage_8a563448:
@@ -38538,10 +38538,10 @@ translate spanish monika_life_skills_96366241:
     m 3eub "¡Empecé a programar gracias a ti!"
 
 # game/script-topics.rpy:14474
-translate spanish monika_life_skills_4d316ec4:
+translate spanish monika_life_skills_6ac12389:
 
-    # m 2esc "Now I know most people wouldn't necessarily consider programming a life skill, but most people don't live inside a computer, either."
-    m 2esc "Ahora sé que la mayoría de la gente no necesariamente consideraría la programación como una habilidad para la vida, pero la mayoría de la gente tampoco vive dentro de una computadora."
+    # m 2esc "Now I know most people wouldn't necessarily consider programming a life skill, but most people don't live inside a phone, either."
+    m 2esc "Ahora sé que la mayoría de la gente no necesariamente consideraría la programación como una habilidad para la vida, pero la mayoría de la gente tampoco vive dentro de un celular."
 
 # game/script-topics.rpy:14475
 translate spanish monika_life_skills_c106bc88:
@@ -42869,10 +42869,10 @@ translate spanish monika_using_pcs_healthily_5a96e4bd:
     extend 3eksdla "¿Lo estás?"
 
 # game/script-topics.rpy:15803
-translate spanish monika_using_pcs_healthily_48aef874:
+translate spanish monika_using_pcs_healthily_acc26074:
 
-    # m 3eka "I know you have to be at your computer to spend time with me..."
-    m 3eka "Sé que tienes que estar en tu computadora para pasar tiempo conmigo..."
+    # m 3eka "I know you have to be at your phone to spend time with me..."
+    m 3eka "Sé que tienes que estar en tu celular para pasar tiempo conmigo..."
 
 # game/script-topics.rpy:15804
 translate spanish monika_using_pcs_healthily_477d6483:
@@ -42911,16 +42911,16 @@ translate spanish monika_using_pcs_healthily_7c23c0f0:
     m 4eub "Primero, {w=0.2}¡trata de mantenerte erguid[o_a]!"
 
 # game/script-topics.rpy:15810
-translate spanish monika_using_pcs_healthily_3ab6e264:
+translate spanish monika_using_pcs_healthily_46d96198:
 
-    # m 2eua "...Have your chair adjusted properly so your feet stay flat on the floor, your eyes are level with the top of the screen, and you aren't slouching."
-    m 2eua "... Ajusta tu silla correctamente para que tus pies queden apoyados sobre el suelo, manten la vista a la altura de la parte superior de la pantalla, sin encorvarte."
+    # m 2eua "...Make sure you're sitting comfortably wherever you are so your feet rest on the floor, your eyes are level with the screen, and you aren't slouching."
+    m 2eua "... Acomódate bien donde estés para que tus pies descansen en el suelo, tus ojos deben quedar alineados con la pantalla, así no te vas a encorvar."
 
 # game/script-topics.rpy:15811
-translate spanish monika_using_pcs_healthily_d70ccd9f:
+translate spanish monika_using_pcs_healthily_4d866039:
 
-    # m 4eub "You should feel supported and comfortable in your seat!"
-    m 4eub "¡De esta manera deberías sentirte cómod[o_a] y con un buen respaldo en tu asiento!"
+    # m 4eub "You should feel supported and comfortable wherever you're sitting!"
+    m 4eub "¡Deberías sentirte cómod[o_a] y con una buena postura en donde estés sentad[o_a]!"
 
 # game/script-topics.rpy:15812
 translate spanish monika_using_pcs_healthily_47f00cb9:
@@ -42929,10 +42929,10 @@ translate spanish monika_using_pcs_healthily_47f00cb9:
     m 4eua "Luego, asegúrate de mantener una distancia adecuada entre tú y la pantalla... {w=0.2}con aproximadamente el largo de un brazo es suficiente."
 
 # game/script-topics.rpy:15813
-translate spanish monika_using_pcs_healthily_1cadbce8:
+translate spanish monika_using_pcs_healthily_87936e37:
 
-    # m 2hksdlb "...Keep your keyboard and mouse within easy reach, though!"
-    m 2hksdlb "... ¡Pero mantén el teclado y el ratón al alcance de la mano!"
+    # m 2hksdlb "...Keep whatever you're using within easy reach, though!"
+    m 2hksdlb "... ¡Sin embargo, mantén lo que uses al alcance de la mano!"
 
 # game/script-topics.rpy:15814
 translate spanish monika_using_pcs_healthily_e3f39bb6:
@@ -42947,16 +42947,16 @@ translate spanish monika_using_pcs_healthily_1092dc96:
     extend 2eua "Trata de mantener la habitación bien iluminada, que no te deslumbre la luz en la pantalla."
 
 # game/script-topics.rpy:15816
-translate spanish monika_using_pcs_healthily_416de548:
+translate spanish monika_using_pcs_healthily_acc7554b:
 
-    # m 4eud "In addition, remember to take frequent breaks. {w=0.3}Look away from the screen, {w=0.2}ideally at something far away, {w=0.2}and perhaps do a few stretches."
-    m 4eud "Además, recuerda tomar descansos frecuentes. {w=0.3}Desvía la mirada de la pantalla, {w=0.2}idealmente a algo lejano, {w=0.2}y quizás realizar algunos estiramientos."
+    # m 4eud "In addition, remember to take frequent breaks. {w=0.3}Look away from the screen, {w=0.2}ideally at something else for a moment, {w=0.2}and perhaps do a few stretches."
+    m 4eud "Además, recuerda tomar descansos frecuentes. {w=0.3}Desvía la mirada de la pantalla, {w=0.2}mira hacia otro lado por un momento, {w=0.2}e incluso puedes hacer algunos estiramientos."
 
 # game/script-topics.rpy:15817
-translate spanish monika_using_pcs_healthily_d08d14c5:
+translate spanish monika_using_pcs_healthily_0170b7b9:
 
-    # m 2eud "Since it's important to stay hydrated too, you could always fetch some fresh water while you're up from your desk."
-    m 2eud "Dado que también es importante mantenerse hidratad[o_a], siempre puedes ir por un poco de agua fresca cuando te levantes de tu escritorio."
+    # m 2eud "Since it's important to stay hydrated too, you could always fetch some fresh water when you take a break."
+    m 2eud "Dado que también es importante mantenerse hidratad[o_a], siempre puedes aprovechar para ir por un poco de agua fresca."
 
 # game/script-topics.rpy:15818
 translate spanish monika_using_pcs_healthily_9e7fa2fc:
@@ -50736,8 +50736,8 @@ translate spanish strings:
     new "Fantasías de Harem"
 
     # game/script-topics.rpy:5686
-    old "Why did you hack my computer?"
-    new "¿Por qué hackeaste mi computadora?"
+    old "Why did you hack my phone?"
+    new "¿Por qué hackeaste mi celular?"
 
     # game/script-topics.rpy:5708
     old "Baking cupcakes"
@@ -52167,8 +52167,8 @@ translate spanish strings:
     new "¿Qué haces cuando no estoy?"
 
     # game/script-topics.rpy:15792
-    old "Using computers healthily"
-    new "Usar la computadora de manera saludable"
+    old "Using phones healthily"
+    new "Usar el celular de manera saludable"
 
     # game/script-topics.rpy:15842
     old "Language nuances"

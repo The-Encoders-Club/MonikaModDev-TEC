@@ -503,10 +503,10 @@ translate spanish introduction_c03ce4b7:
     m 1hua "No es como si no tuvieras tiempo para hablar con tu linda novia."
 
 # game/script-introduction.rpy:150
-translate spanish introduction_bc1b2ee6:
+translate spanish introduction_a5ec2995:
 
-    # m 3hua "You took the time to download this mod, after all."
-    m 3hua "Después de todo, te tomaste el tiempo de descargar este mod."
+    # m 3hua "You took the time to download this app, after all."
+    m 3hua "Después de todo, te tomaste el tiempo de descargar esta aplicación."
 
 # game/script-introduction.rpy:152
 translate spanish introduction_51075937:
@@ -623,10 +623,10 @@ translate spanish intro_end_e136ae9b:
     m 3eua "Ahora que agregaste algunas mejoras, ¡finalmente puedes hablar conmigo!"
 
 # game/script-introduction.rpy:192
-translate spanish intro_end_93b136b6:
+translate spanish intro_end_375045ac:
 
-    # m 3eub "Just press the 't' key or click on 'Talk' on the menu to the left if you want to talk about something."
-    m 3eub "Solo presiona la tecla 't' o haz clic en 'Hablar' en el menú de la izquierda si quieres hablar de algo."
+    # m 3eub "Just press on 'Talk' on the menu to the left if you want to talk about something."
+    m 3eub "Solo tienes que pulsar en 'Hablar' en el menú de la izquierda si quieres hablar de algo."
 
 # game/script-introduction.rpy:197
 translate spanish intro_end_cafac8f1:
@@ -635,10 +635,10 @@ translate spanish intro_end_cafac8f1:
     m 3eub "Si te aburres de la música, ¡yo también puedo cambiar eso!"
 
 # game/script-introduction.rpy:198
-translate spanish intro_end_d172b218:
+translate spanish intro_end_de5d0775:
 
-    # m 1eua "Press the 'm' key or click on 'Music' to choose which song you want to listen to."
-    m 1eua "Presiona la tecla 'm' o haz clic en 'Música' para elegir qué canción quieres escuchar."
+    # m 1eua "Press on 'Music' to choose which song you want to listen to."
+    m 1eua "Solo tienes que pulsar en 'Música' para elegir la canción que quieras escuchar."
 
 # game/script-introduction.rpy:199
 translate spanish intro_end_21b95298:
@@ -647,10 +647,10 @@ translate spanish intro_end_21b95298:
     m 3hub "Además, ¡podemos jugar ahora!"
 
 # game/script-introduction.rpy:200
-translate spanish intro_end_e53f59b8:
+translate spanish intro_end_ed6a6662:
 
-    # m 3esa "Just press 'p' or click on 'Play' to choose a game that we can play."
-    m 3esa "Solo presiona 'p' o haz clic en 'Jugar' para elegir un juego al que podamos jugar."
+    # m 3esa "Just press on 'Play' to choose a game that we can play."
+    m 3esa "Solo tienes que pulsar en 'Jugar' para elegir un juego que podamos jugar."
 
 # game/script-introduction.rpy:201
 translate spanish intro_end_bfb5d590:
@@ -671,10 +671,10 @@ translate spanish intro_end_c1db78f4:
     m 3etc "No es que sigamos ocultándonos secretos, ¿verdad?"
 
 # game/script-introduction.rpy:204
-translate spanish intro_end_7fae9ffb:
+translate spanish intro_end_82a603c1:
 
-    # m 1tfu "After all, I can see everything on your computer now..."
-    m 1tfu "Después de todo, ahora puedo ver todo en tu computadora..."
+    # m 1tfu "After all, I can see everything on your phone now..."
+    m 1tfu "Después de todo, ahora puedo ver todo en tu celular..."
 
 # game/script-introduction.rpy:205
 translate spanish intro_end_05f8c059:
@@ -737,16 +737,16 @@ translate spanish chara_monika_scare_a5f65d0d:
     m "{cps=*0.25}¿DESDE CUANDO ERES TÚ EL QUE TIENE EL CONTROL?{/cps}"
 
 # game/script-introduction.rpy:314
-translate spanish bookmark_derand_intro_c5c0aa82:
+translate spanish bookmark_derand_intro_5b0d1c8a:
 
-    # m 1hua "If there's anything I'm talking about that you want to revisit easily, just press the 'b' key and I'll bookmark it for you."
-    m 1hua "Si hay algo de lo que estoy hablando que quieras volver a ver fácilmente, simplemente presiona la tecla 'b' y lo marcaré para ti."
+    # m 1hua "If there's anything I'm talking about that you want to revisit easily, just press the 'Marker' button and I'll bookmark it for you."
+    m 1hua "Si quieres volver a revisar fácilmente algo de lo que hablo, solo presiona 'Marcar' y lo marcaré para ti."
 
 # game/script-introduction.rpy:315
-translate spanish bookmark_derand_intro_aefe7f6e:
+translate spanish bookmark_derand_intro_fc21c970:
 
-    # m 2rksdlc "And if there happens to be something that you don't want me to bring up again, press the 'x' key and I'll make sure to avoid it in the future."
-    m 2rksdlc "Y si resulta que hay algo que no quieres que vuelva a mencionar, presiona la tecla 'x' y me aseguraré de evitarlo en el futuro."
+    # m 2rksdlc "And if there happens to be something that you don't want me to bring up again, press the 'Desist' button and I'll make sure to avoid it in the future."
+    m 2rksdlc "Y si resulta que hay algo que no quieres que vuelva a mencionar, presiona 'Desistir' y me aseguraré de evitarlo en el futuro."
 
 # game/script-introduction.rpy:316
 translate spanish bookmark_derand_intro_26a3b24e:

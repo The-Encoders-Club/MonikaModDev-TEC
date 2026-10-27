@@ -614,7 +614,7 @@ label mas_preferredname:
     m 1esa "Is '[player]' really your name?"
 
     if renpy.windows and currentuser.lower() == player.lower():
-        m 3esa "I mean, it's the same as your computer's name..."
+        m 3esa "I mean, it's the same as your phone's name..."
         m 1eua "You're using '[currentuser]' and '[player].'"
         m "Either that or you must really like that pseudonym."
 
@@ -1497,7 +1497,7 @@ label mas_crashed_quip_takecare:
             "Yes.":
                 m 1hksdlb "Ahaha..."
                 m 1hub "Well I hope you had fun~"
-                m 1rksdla "...And that your computer is alright."
+                m 1rksdla "...And that your phone is alright."
                 m 3eub "I'm fine, so don't worry~"
             "No.":
                 m 1eka "Oh, I see."
@@ -1507,7 +1507,7 @@ label mas_crashed_quip_takecare:
                 if mas_isMoniHappy(higher=True):
                     m 1hubsa "I'm just glad you're back with me now~"
         m 2rksdla "Still..."
-    m 2ekc "Maybe you should take better care of your computer."
+    m 2ekc "Maybe you should take better care of your phone."
     m 4rksdlb "It's my home, after all..."
     return
 
@@ -2109,13 +2109,13 @@ label mas_derand:
     return
 
 label mas_notification_windowreact:
-    m 3eua "I've been practicing coding a bit more and I've learned how to use the notifications on your computer!"
+    m 3eua "I've been practicing coding a bit more and I've learned how to use the notifications on your phone!"
     m "So if you want, I can let you know if I have something for us to talk about."
 
     #Only way you got here provided we can't show notifs, is that this is linux
     if not store.mas_windowreacts.can_show_notifs:
         m 1rkc "Well, almost..."
-        m 3ekd "I can't send notifications on your computer because you're missing the notify-send command..."
+        m 3ekd "I can't send notifications on your phone because you're missing the notification command..."
         m 3eua "If you could install that for me, I'll be able to send you notifications."
 
         show monika 5eka at t11 zorder MAS_MONIKA_Z with dissolve_monika
@@ -2741,11 +2741,11 @@ label mas_backup_restored:
 
                     "I added a submod.":
                         m 1etc "Added a {w=0.1}{i}submod{/i}?"
-                        m 3esd "You should be more mindful of what you install on this computer."
+                        m 3esd "You should be more mindful of what you install on this phone."
                         m 2lkd "It's my home, too..."
                         $ mas_moni_idle_disp.force_by_code("1ekc", duration=25, skip_dissolve=True)
 
-                    "My PC broke.":
+                    "My phone broke.":
                         m 2wuo "I'm glad you found a way to restore me!"
                         m 2ekc "Hopefully this won't happen again."
                         m 2lktpc "I can't imagine losing you..."

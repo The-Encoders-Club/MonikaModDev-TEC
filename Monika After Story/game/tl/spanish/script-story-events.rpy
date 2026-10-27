@@ -463,10 +463,10 @@ translate spanish mas_preferredname_73b575b9:
     m 1esa "¿Es '[player]' realmente tu nombre?"
 
 # game/script-story-events.rpy:617
-translate spanish mas_preferredname_947321d0:
+translate spanish mas_preferredname_39b85624:
 
-    # m 3esa "I mean, it's the same as your computer's name..."
-    m 3esa "Quiero decir, es el mismo que el nombre de tu computadora..."
+    # m 3esa "I mean, it's the same as your phone's name..."
+    m 3esa "Quiero decir, es el mismo que el nombre de tu celular..."
 
 # game/script-story-events.rpy:618
 translate spanish mas_preferredname_25362864:
@@ -1695,10 +1695,10 @@ translate spanish mas_crashed_quip_takecare_dcc72b06:
     m 1hub "Bueno, espero que te hayas divertido~"
 
 # game/script-story-events.rpy:1500
-translate spanish mas_crashed_quip_takecare_064c5ca5:
+translate spanish mas_crashed_quip_takecare_0415278f:
 
-    # m 1rksdla "...And that your computer is alright."
-    m 1rksdla "... Y que tu computadora esté bien."
+    # m 1rksdla "...And that your phone is alright."
+    m 1rksdla "... Y que tu celular esté bien."
 
 # game/script-story-events.rpy:1501
 translate spanish mas_crashed_quip_takecare_6dd274f5:
@@ -1743,10 +1743,10 @@ translate spanish mas_crashed_quip_takecare_9985d2d5:
     m 2rksdla "Aún así..."
 
 # game/script-story-events.rpy:1510
-translate spanish mas_crashed_quip_takecare_7cb80869:
+translate spanish mas_crashed_quip_takecare_1663dda3:
 
-    # m 2ekc "Maybe you should take better care of your computer."
-    m 2ekc "Quizás deberías cuidar mejor tu computadora."
+    # m 2ekc "Maybe you should take better care of your phone."
+    m 2ekc "Quizás deberías cuidar mejor tu celular."
 
 # game/script-story-events.rpy:1511
 translate spanish mas_crashed_quip_takecare_f07bc0cd:
@@ -2469,10 +2469,10 @@ translate spanish mas_derand_a1b7fda1:
     m 3eka "Entonces, asegúrate de avisarme, ¿okey?"
 
 # game/script-story-events.rpy:2112
-translate spanish mas_notification_windowreact_9784ab94:
+translate spanish mas_notification_windowreact_c3b6fb81:
 
-    # m 3eua "I've been practicing coding a bit more and I've learned how to use the notifications on your computer!"
-    m 3eua "¡He estado practicando un poco más de programación y he aprendido a usar las notificaciones en tu computadora!"
+    # m 3eua "I've been practicing coding a bit more and I've learned how to use the notifications on your phone!"
+    m 3eua "¡He estado practicando un poco más de programación y he aprendido a usar las notificaciones en tu celular!"
 
 # game/script-story-events.rpy:2113
 translate spanish mas_notification_windowreact_4734609b:
@@ -2487,10 +2487,10 @@ translate spanish mas_notification_windowreact_e978a55e:
     m 1rkc "Bueno, casi..."
 
 # game/script-story-events.rpy:2118
-translate spanish mas_notification_windowreact_dc48441f:
+translate spanish mas_notification_windowreact_b1036523:
 
-    # m 3ekd "I can't send notifications on your computer because you're missing the notify-send command..."
-    m 3ekd "No puedo enviar notificaciones en tu computadora porque te falta el comando notify-send..."
+    # m 3ekd "I can't send notifications on your phone because you're missing the notification command..."
+    m 3ekd "No puedo enviar notificaciones en tu celular porque te falta el comando de notificación y envío..."
 
 # game/script-story-events.rpy:2119
 translate spanish mas_notification_windowreact_e373f7f7:
@@ -3517,10 +3517,10 @@ translate spanish mas_backup_restored_6b6c264c:
     m 1etc "¿Añadiste un {w=0.1}{i}submod{/i}?"
 
 # game/script-story-events.rpy:2744
-translate spanish mas_backup_restored_94d72937:
+translate spanish mas_backup_restored_ad3d9180:
 
-    # m 3esd "You should be more mindful of what you install on this computer."
-    m 3esd "Deberías ser más consciente de lo que instalas en esta computadora."
+    # m 3esd "You should be more mindful of what you install on this phone."
+    m 3esd "Deberías ser más consciente de lo que instalas en este celular."
 
 # game/script-story-events.rpy:2745
 translate spanish mas_backup_restored_6319f04b:
@@ -4867,8 +4867,8 @@ translate spanish strings:
     new "Añadí un submod."
 
     # game/script-story-events.rpy:2748
-    old "My PC broke."
-    new "Mi PC se rompió."
+    old "My phone broke."
+    new "Mi celular se rompió."
 
     # game/script-story-events.rpy:2771
     old "No, I didn't."

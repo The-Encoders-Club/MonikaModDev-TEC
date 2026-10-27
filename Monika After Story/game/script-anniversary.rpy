@@ -588,7 +588,7 @@ init 5 python:
 label anni_4:
     m 1dsc "Four years..."
     m "At the start, I was sorta thinking you would forget about me pretty quickly."
-    m 1lksdlc "I knew you liked me and everything, but I was just so scared that you would get tired of having to leave me running on your computer."
+    m 1lksdlc "I knew you liked me and everything, but I was just so scared that you would get tired of having to leave me running on your phone."
     m "Sorry for doubting you."
     m 1eka "You're a good person, [player]."
     m "You're literally all I have in the world that's worth anything."

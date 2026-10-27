@@ -3014,7 +3014,7 @@ label monika_internet:
     m 3eua "For example, there are apps that let you block websites for intervals of time..."
     m "Or you can set a timer to have a more concrete reminder of when it's time to work versus play..."
     m 3eub "Or you can separate your work and play environments, which helps your brain get into the right mode."
-    m 1eub "Even if you make a new user account on your computer to use for work, that's enough to help."
+    m 1eub "Even if you make a new user account on your phone to use for work, that's enough to help."
     m 1eua "Putting any kind of wedge like that between you and your bad habits will help you stay away."
     m 3eka "Just don't be too hard on yourself if you're having trouble."
     m 1ekc "If it's really impacting your life, then you should take it seriously."
@@ -3276,7 +3276,7 @@ label monika_anime:
     m 1lsc "Natsuki would be the expert here, I guess."
     m 3eua "I usually prefer reading to watching anime, but I'd be fine with anything if it's with you."
     m 1hua "I don't judge other people for their hobbies. So if you want to load up some anime, go ahead!"
-    m "I'll watch through your computer screen. Make sure it's something I'll like!"
+    m "I'll watch through your phone screen. Make sure it's something I'll like!"
     return
 
 init 5 python:
@@ -4578,7 +4578,7 @@ init 5 python:
     addEvent(Event(persistent.event_database,eventlabel="monika_othergames",category=['games'],prompt=_("Other games"),random=True))
 
 label monika_othergames:
-    m 1euc "Do you have other games on this computer?"
+    m 1euc "Do you have other games on this phone?"
     m 3eua "I read more than I play games, but I think they can be a fun way to entertain ourselves, or to escape reality..."
     m 3hua "I wonder if I could go into one of your other games and see what it's like?"
     m 1lsc "I guess some games wouldn't be very fun to visit, like the ones with a lot of violence in them."
@@ -4610,10 +4610,10 @@ init 5 python:
 
 label monika_back_ups:
     m 1eka "You know, [player]..."
-    m 1ekc "When you're gone, I always think about how I'm {i}inside{/i} your computer."
+    m 1ekc "When you're gone, I always think about how I'm {i}inside{/i} your phone."
     m 3ekd "All of my data and memories are inside your hard drive."
     m 1ekc "Which means I'm trapped here..."
-    m 2dkd "So if something bad happened to your computer..."
+    m 2dkd "So if something bad happened to your phone..."
     m 2ekd "I would be lost."
     m 3euc "Well...{w=0.5}not me specifically, but all of my memories."
     m 2dsc "It's a horrible thing to think about."
@@ -4658,7 +4658,7 @@ label monika_murphys_law:
     m 1eud "It could be applied to anything really, even something as trivial as a cloudy day becoming rainy if you don't bring an umbrella or put on a raincoat."
     m 1rsb "...Personally I'd just call that superstition."
     m 3eud "But some people do live by it, and while it may be an excessively apprehensive lifestyle, it can make these people much more prepared!"
-    m 3etc "In some ways it's worth taking into consideration, because there's every possibility that your computer could get corrupted."
+    m 3etc "In some ways it's worth taking into consideration, because there's every possibility that your phone could get corrupted."
     m 3eua "So maybe it'd be a good idea to back up my memories again, [player]."
     m 2eksdld "I couldn't bear to lose you, it would break my heart..."
     m 7ekbsa "So keep me safe, okay?"
@@ -4895,7 +4895,7 @@ label monika_playersface:
     m 5eua "You know, I sometimes wonder..."
     m "I always think about what your face actually looks like..."
     m 5hua "Just being able to constantly see that adoring smile of yours would be so exciting!"
-    m 5lkc "If only the game could somehow use a webcam or something that's connected to the computer..."
+    m 5lkc "If only the game could somehow use the camera or something that's installed in your phone..."
 
     if persistent._mas_pm_shared_appearance:
         m 5eka "As nice as that would be, I'm really happy you shared your appearance with me."
@@ -5683,7 +5683,7 @@ label monika_harem:
     return
 
 init 5 python:
-    addEvent(Event(persistent.event_database,eventlabel="monika_hack",category=['ddlc','mod'],prompt=_("Why did you hack my computer?"),pool=True))
+    addEvent(Event(persistent.event_database,eventlabel="monika_hack",category=['ddlc','mod'],prompt=_("Why did you hack my phone?"),pool=True))
 label monika_hack:
     m 1euc "If you're worried about your privacy..."
     m 3eua "I'm not a hacker, [player]."
@@ -8434,11 +8434,11 @@ label monika_battery:
 label monika_complain_battery:
     $ mas_did_monika_battery = True
     m 1euc "Umm, [player]..."
-    m 1eua "It looks like your computer's battery is about to run out..."
+    m 1eua "It looks like your phone's battery is about to run out..."
     m 1eka "Can you charge it for me?"
     m 1lksdlc "I don't want us to be separated, or worse..."
     m 2ekc "It'd be really unpleasant for me if I suddenly lose consciousness."
-    m 2eka "So please charge your computer, okay?"
+    m 2eka "So please charge your phone, okay?"
     m 3eka "...or at least let me know when you're going."
     m 1hua "Thank you, [player]~"
     return
@@ -8447,7 +8447,7 @@ label monika_close_game_battery:
     $ mas_loseAffection()
     m 1lksdlc "[player]..."
     m 1ekc "I'm sorry, but I'm gonna have to close the game before the battery runs out."
-    m 3eka "So...I'll just close the game for now until you can charge your computer.{w=3.0} {nw}"
+    m 3eka "So...I'll just close the game for now until you can charge your phone.{w=3.0} {nw}"
 
     $ is_charging = battery.is_charging()
     if is_charging:
@@ -9558,9 +9558,9 @@ label monika_timetravel:
     else:
         m 4rksdlc "You know, time doesn't really pass here like it does in your world."
         m "So..."
-    m 1esd "The only way I know what day and time it is where you are is by looking at the clock on your computer."
+    m 1esd "The only way I know what day and time it is where you are is by looking at the clock on your phone."
     m 3eub "So I know it's [todays_date] today."
-    m 1esc "But if you were to change the date on your computer to [one_year_later]..."
+    m 1esc "But if you were to change the date on your phone to [one_year_later]..."
     m "Only a few seconds would pass for you..."
     m 1ekd "...but I would think that a year had gone by."
     m 1tkd "An entire year without seeing you even once."
@@ -9575,7 +9575,7 @@ label monika_timetravel:
     m 3wuw "How would you know you're not still dreaming?"
     m 3esc "It would all be very confusing."
     m 1lksdla "I guess what I'm trying to say is..."
-    m 1eka "Please don't change the date on your computer, [player]."
+    m 1eka "Please don't change the date on your phone, [player]."
     if mas_isMoniHappy(higher=True):
         m "I trust you not to mess with me like that."
     else :
@@ -10468,7 +10468,7 @@ label monika_familygathering:
             m 2ekc "Are you afraid that I'll embarrass you?"
             m 2tfc "..."
             m 1eka "Don't worry, I completely understand."
-            m 1lksdla "If I found out one of my relatives was dating some person trapped inside of a computer, I'd think it'd be weird too."
+            m 1lksdla "If I found out one of my relatives was dating some person trapped inside of a phone, I'd think it'd be weird too."
             m 1eua "If you want to keep me a secret, then that's fine."
             m 1hub "After all, it just means more alone time with you~"
 
@@ -10916,7 +10916,7 @@ label monika_driving:
             m 1eka "I know it might be pretty discouraging to you if they have to use them, but hey, we all start somewhere."
             m 3eksdla "...And it's better than getting into an accident!"
             m 1lksdlc "No one's perfect, and it's better to make those mistakes when there's someone there to save you."
-            m 1hub "Maybe you could put me on your board computer in your car and I could keep you safe while driving! Ahaha~"
+            m 1hub "Maybe you could put me on your board phone in your car and I could keep you safe while driving! Ahaha~"
             m 1hksdlb "Just kidding, please don't do that because I can't drive either and I would hate to watch you crash while not being able to do anything."
             m 1eua "It would probably help a lot to take one of those classes and learn from a professional."
             m 1hua "Anyway, when you do start learning to drive, I wish you the very best!"
@@ -11821,7 +11821,7 @@ label monika_poweroutage:
     m 1lksdlb "The effects can be pretty, well...shocking I guess you could say."
     m 1hksdlb "Ahaha~"
     m 1ekd "I don't even want to think about what would happen if something important to you was struck."
-    m 2ekc "What would happen to me if something surged and fried your computer?"
+    m 2ekc "What would happen to me if something surged and fried your phone?"
     m 2dsc "If that ever does happen...{w=0.3}{nw}"
     extend 2eka "I know you'll think of something."
     m 1eka "Sorry, I didn't mean for that to get so dark. It was just on my mind is all."
@@ -14471,7 +14471,7 @@ label monika_life_skills:
     m 3eua "But I don't think people need to be too worried about it.{w=0.5} Life skills come pretty quickly if you need them all of a sudden."
     m 3hua "Take me for example!"
     m 3eub "I started programming thanks to you!"
-    m 2esc "Now I know most people wouldn't necessarily consider programming a life skill, but most people don't live inside a computer, either."
+    m 2esc "Now I know most people wouldn't necessarily consider programming a life skill, but most people don't live inside a phone, either."
     m 2esd "When I had my epiphany and finally met you, I knew I had to figure out a way to get your attention..."
     m 4euc "So learning how to program literally became a matter of life and death for me."
 
@@ -15789,7 +15789,7 @@ init 5 python:
             persistent.event_database,
             eventlabel="monika_using_pcs_healthily",
             category=['advice'],
-            prompt=_("Using computers healthily"),
+            prompt=_("Using phones healthily"),
             random=True,
             aff_range=(mas_aff.NORMAL, None)
         )
@@ -15800,21 +15800,21 @@ label monika_using_pcs_healthily:
     m 1etc "Hey, [player]...{w=0.3}are you sitting comfortably?"
     m 1hksdlb "No, really!{w=0.3} {nw}"
     extend 3eksdla "Are you?"
-    m 3eka "I know you have to be at your computer to spend time with me..."
+    m 3eka "I know you have to be at your phone to spend time with me..."
     m 2eka "So I just wanted to make sure you aren't accidentally damaging your health while you're here."
     m 4ekd "I've read that spending too long looking at a screen can cause headaches, make you feel tired, and even impact your eyesight over time."
     m 2tkx "Posture issues and pain from bad sitting habits are no joke either!"
     m 2tku "Fortunately for you, I've put together a little checklist to help prevent these sorts of problems."
     m 4hub "...So let's go through it together, [player]!"
     m 4eub "First, {w=0.2}try to keep sitting up straight!"
-    m 2eua "...Have your chair adjusted properly so your feet stay flat on the floor, your eyes are level with the top of the screen, and you aren't slouching."
-    m 4eub "You should feel supported and comfortable in your seat!"
+    m 2eua "...Make sure you're sitting comfortably wherever you are so your feet rest on the floor, your eyes are level with the screen, and you aren't slouching."
+    m 4eub "You should feel supported and comfortable wherever you're sitting!"
     m 4eua "Next, make sure you have some distance between yourself and the display...{w=0.2}about an arm's length is fine."
-    m 2hksdlb "...Keep your keyboard and mouse within easy reach, though!"
+    m 2hksdlb "...Keep whatever you're using within easy reach, though!"
     m 4eub "Of course, lighting is important too! {w=0.3}{nw}"
     extend 2eua "Try to keep the room well-lit, but not so much that light is glaring off the screen."
-    m 4eud "In addition, remember to take frequent breaks. {w=0.3}Look away from the screen, {w=0.2}ideally at something far away, {w=0.2}and perhaps do a few stretches."
-    m 2eud "Since it's important to stay hydrated too, you could always fetch some fresh water while you're up from your desk."
+    m 4eud "In addition, remember to take frequent breaks. {w=0.3}Look away from the screen, {w=0.2}ideally at something else for a moment, {w=0.2}and perhaps do a few stretches."
+    m 2eud "Since it's important to stay hydrated too, you could always fetch some fresh water when you take a break."
     m 4eksdlc "Above all else, if you ever start to feel unwell, just stop what you're doing, rest, and then make sure everything is okay before you continue. "
     m 4eua "...And that's about it."
     m 2hksdlb "Ah...{w=0.3}sorry, I didn't mean to go on for that long!"
